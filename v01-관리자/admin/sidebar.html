@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dream Tour Admin - 기초 설정</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <div id="admin-header"></div>
+
+  <!-- 메인 -->
+  <main class="admin-main">
+    
+
+    <div class="admin-shell">
+
+      <!-- 왼쪽 사이드바 -->
+      <aside class="sidebar">
+        <div class="sidebar-title">일반 설정</div>
+        <div class="sidebar-line"></div>
+
+        <ul class="category-list">
+          <li class="category-item active">
+            <span>기본 정보</span>
+          </li>
+          <li class="category-item">
+            <span>검색 설정</span>
+          </li>
+          <li class="category-item">
+            <span>약관 관리</span>
+          </li>
+          <li class="category-item">
+            <span>푸터 설정</span>
+          </li>
+        </ul>
+
+        <div class="sidebar-line"></div>
+
+        <div class="sidebar-group-title">분류 설정</div>
+        <ul class="category-list">
+          <li class="category-item">
+            <span>카테고리 관리</span>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- 오른쪽 설정 내용 -->
+      <section class="settings-content">
+
+        <div class="settings-card">
+
+          <h2 class="settings-title">기본 정보</h2>
+
+          <div class="form-row">
+            <label>회사명</label>
+            <input type="text" class="input-text" placeholder="드림투어" />
+          </div>
+
+          <div class="form-row">
+            <label>대표전화번호</label>
+            <input type="text" class="input-text" placeholder="206-000-0000" />
+          </div>
+
+          <div class="form-row">
+            <label>주소</label>
+            <input type="text" class="input-text" placeholder="31434 Pacific Hwy S, Federal Way WA 98003" />
+          </div>
+
+          <div class="form-row">
+            <label>사이트 로고</label>
+            <div class="logo-upload-section">
+              <input type="file" />
+              <div class="logo-preview">
+                <img src="img/logo-sample.png" alt="logo" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn">저장하기</button>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      fetch("header.html")
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById("admin-header").innerHTML = html;
+  
+          // active 메뉴 자동 세팅
+          const path = window.location.pathname.split("/").pop();
+          document.querySelectorAll(".admin-top-nav a").forEach(a => {
+            if (a.getAttribute("href") === path) a.classList.add("active");
+            else a.classList.remove("active");
+          });
+        });
+    });
+  </script>
+</body>
+</html>

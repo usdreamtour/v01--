@@ -1,0 +1,439 @@
+[
+  {
+    "id": 1,
+    "slug": "2026-alaska-7n8d",
+    "categories": [
+      { "categorySlug": "cruise", "subcategoryId": "cruise-alaska" },
+      { "categorySlug": "northamerica", "subcategoryId": "northamerica-west" }
+    ],
+    "status": "active",
+
+    "title": "2026 알래스카 인사이드 패시지 7박 8일",
+    "shortDescription": "시애틀 출발, 인솔자 동반, 주노·스캐그웨이·케치칸 포함 7박 8일 알래스카 크루즈.",
+    "thumbnailUrl": "https://images.pexels.com/photos/358318/pexels-photo-358318.jpeg",
+    "label": "크루즈 · 알래스카",
+
+    "pills": [
+      "7박 8일",
+      "시애틀 출발",
+      "인솔자 동반",
+      "주노·스캐그웨이·케치칸 포함",
+      "왕복 항공 별도"
+    ],
+
+    "intro": {
+      "blocks": [
+        
+        {
+          "type": "image",
+          "images": [
+            {
+              "url": "img/detail-page-1.jpg",
+              "alt": "알래스카 빙하 전경",
+              "caption": ""
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "상품 하이라이트",
+          "body": "알래스카의 대표 항구 도시와 빙하를 한 번에 둘러보는 7박 8일 크루즈 일정입니다. 시애틀 출발로 접근성이 좋고, 드림투어 인솔자가 전 일정 동행하여 편안하게 여행하실 수 있습니다."
+        }
+      ]
+    },
+
+    "itinerary": [
+    {
+      "dayNumber": 1,
+      "images": [
+        {
+          "url": "https://example.com/day1-port.jpg",
+          "alt": "시애틀 크루즈 터미널 전경"
+        }
+      ],
+      "contents": [
+        "시애틀 공항 도착 후 가이드 미팅",
+        "크루즈 터미널로 이동",
+        {"city":"juneau"},
+        "크루즈 승선 수속 및 객실 입실",
+        "선내 오리엔테이션, 안전 교육 및 휴식",
+        {"city":"barcelona"}
+      ],
+      "meals": {
+        "breakfast": "불포함",
+        "lunch": "선내식",
+        "dinner": "선내식"
+      },
+      "hotel": {
+        "type": "cruise",
+        "name": "선내박",
+        "description": "선택하신 객실 타입으로 크루즈 첫날 숙박."
+      },
+      "cityKeys": ["juneau"]
+    },
+    {
+      "dayNumber": 2,
+      "images": [
+        {
+          "url": "https://example.com/day2-ship.jpg",
+          "alt": "항해 중인 크루즈 선박"
+        }
+      ],
+      "contents": [
+        "선내 레스토랑에서 여유로운 조식",
+        "각종 선내 프로그램 및 쇼 관람",
+        "풀/자쿠지·피트니스 센터 등 자유 이용"
+      ],
+      "cityKeys": ["juneau"],
+      "meals": {
+        "breakfast": "선내식",
+        "lunch": "선내식",
+        "dinner": "선내식"
+      },
+      "hotel": {
+        "type": "cruise",
+        "name": "선내박",
+        "description": ""
+      }
+      
+    }
+  ],
+    "details": {
+      "included": [
+        "일정상 명시된 호텔 및 크루즈 숙박",
+        "일정상 명시된 식사",
+        "공항–호텔–항구 구간 이동 차량",
+        "드림투어 전담 인솔자 및 현지 가이드",
+        "일정표에 명시된 관광 및 입장료"
+      ],
+      "excluded": [
+        "국제선 왕복 항공료",
+        "개인 여행자 보험",
+        "가이드/기사 및 선상 팁",
+        "개인 경비 및 기타 선택 옵션 투어"
+      ],
+      "notes": [
+        "상기 일정은 현지 사정 및 기상 상황에 따라 변경될 수 있습니다.",
+        "여권 유효기간은 출발일 기준 6개월 이상 남아 있어야 합니다.",
+        "객실 타입에 따라 추가 요금이 발생할 수 있습니다."
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "slug": "2026-alaska-7n8d",
+    "categories": [
+      { "categorySlug": "cruise", "subcategoryId": "cruise-alaska" },
+      { "categorySlug": "northamerica", "subcategoryId": "northamerica-west" }
+    ],
+    "status": "active",
+
+    "title": "2026 알래스카 인사이드 패시지 7박 8일",
+    "shortDescription": "시애틀 출발, 인솔자 동반, 주노·스캐그웨이·케치칸 포함 7박 8일 알래스카 크루즈.",
+    "thumbnailUrl": "https://images.pexels.com/photos/358318/pexels-photo-358318.jpeg",
+    "label": "크루즈 · 알래스카",
+
+    "pills": [
+      "7박 8일",
+      "시애틀 출발",
+      "인솔자 동반",
+      "주노·스캐그웨이·케치칸 포함",
+      "왕복 항공 별도"
+    ],
+
+    "intro": {
+      "blocks": [
+        
+        {
+          "type": "image",
+          "images": [
+            {
+              "url": "img/detail-page-1.jpg",
+              "alt": "알래스카 빙하 전경",
+              "caption": ""
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "상품 하이라이트",
+          "body": "알래스카의 대표 항구 도시와 빙하를 한 번에 둘러보는 7박 8일 크루즈 일정입니다. 시애틀 출발로 접근성이 좋고, 드림투어 인솔자가 전 일정 동행하여 편안하게 여행하실 수 있습니다."
+        }
+      ]
+    },
+
+    "itinerary": [
+    {
+      "dayNumber": 1,
+      "images": [
+        {
+          "url": "https://example.com/day1-port.jpg",
+          "alt": "시애틀 크루즈 터미널 전경"
+        }
+      ],
+      "contents": [
+        "시애틀 공항 도착 후 가이드 미팅",
+        "크루즈 터미널로 이동",
+        {"city":"juneau"},
+        "크루즈 승선 수속 및 객실 입실",
+        "선내 오리엔테이션, 안전 교육 및 휴식",
+        {"city":"barcelona"}
+      ],
+      "meals": {
+        "breakfast": "불포함",
+        "lunch": "선내식",
+        "dinner": "선내식"
+      },
+      "hotel": {
+        "type": "cruise",
+        "name": "선내박",
+        "description": "선택하신 객실 타입으로 크루즈 첫날 숙박."
+      },
+      "cityKeys": ["juneau"]
+    },
+    {
+      "dayNumber": 2,
+      "images": [
+        {
+          "url": "https://example.com/day2-ship.jpg",
+          "alt": "항해 중인 크루즈 선박"
+        }
+      ],
+      "contents": [
+        "선내 레스토랑에서 여유로운 조식",
+        "각종 선내 프로그램 및 쇼 관람",
+        "풀/자쿠지·피트니스 센터 등 자유 이용"
+      ],
+      "cityKeys": ["juneau"],
+      "meals": {
+        "breakfast": "선내식",
+        "lunch": "선내식",
+        "dinner": "선내식"
+      },
+      "hotel": {
+        "type": "cruise",
+        "name": "선내박",
+        "description": ""
+      }
+      
+    }
+  ],
+    "details": {
+      "included": [
+        "일정상 명시된 호텔 및 크루즈 숙박",
+        "일정상 명시된 식사",
+        "공항–호텔–항구 구간 이동 차량",
+        "드림투어 전담 인솔자 및 현지 가이드",
+        "일정표에 명시된 관광 및 입장료"
+      ],
+      "excluded": [
+        "국제선 왕복 항공료",
+        "개인 여행자 보험",
+        "가이드/기사 및 선상 팁",
+        "개인 경비 및 기타 선택 옵션 투어"
+      ],
+      "notes": [
+        "상기 일정은 현지 사정 및 기상 상황에 따라 변경될 수 있습니다.",
+        "여권 유효기간은 출발일 기준 6개월 이상 남아 있어야 합니다.",
+        "객실 타입에 따라 추가 요금이 발생할 수 있습니다."
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "slug": "2026-alaska-7n8d",
+    "categories": [
+      { "categorySlug": "cruise", "subcategoryId": "cruise-med" },
+      { "categorySlug": "northamerica", "subcategoryId": "northamerica-canada" }
+    ],
+    "status": "active",
+
+    "title": "2026 알래스카 인사이드 패시지 7박 8일",
+    "shortDescription": "시애틀 출발, 인솔자 동반, 주노·스캐그웨이·케치칸 포함 7박 8일 알래스카 크루즈.",
+    "thumbnailUrl": "https://images.pexels.com/photos/358318/pexels-photo-358318.jpeg",
+    "label": "크루즈 · 알래스카",
+
+    "pills": [
+      "7박 8일",
+      "시애틀 출발",
+      "인솔자 동반",
+      "주노·스캐그웨이·케치칸 포함",
+      "왕복 항공 별도"
+    ],
+
+    "intro": {
+      "blocks": [
+        
+        {
+          "type": "image",
+          "images": [
+            {
+              "url": "img/detail-page-1.jpg",
+              "alt": "알래스카 빙하 전경",
+              "caption": ""
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "상품 하이라이트",
+          "body": "알래스카의 대표 항구 도시와 빙하를 한 번에 둘러보는 7박 8일 크루즈 일정입니다. 시애틀 출발로 접근성이 좋고, 드림투어 인솔자가 전 일정 동행하여 편안하게 여행하실 수 있습니다."
+        }
+      ]
+    },
+
+    "itinerary": [
+    {
+      "dayNumber": 1,
+      "images": [
+        {
+          "url": "https://example.com/day1-port.jpg",
+          "alt": "시애틀 크루즈 터미널 전경"
+        }
+      ],
+      "contents": [
+        "시애틀 공항 도착 후 가이드 미팅",
+        "크루즈 터미널로 이동",
+        {"city":"juneau"},
+        "크루즈 승선 수속 및 객실 입실",
+        "선내 오리엔테이션, 안전 교육 및 휴식",
+        {"city":"barcelona"}
+      ],
+      "meals": {
+        "breakfast": "불포함",
+        "lunch": "선내식",
+        "dinner": "선내식"
+      },
+      "hotel": {
+        "type": "cruise",
+        "name": "선내박",
+        "description": "선택하신 객실 타입으로 크루즈 첫날 숙박."
+      }
+    }
+  ],
+    "details": {
+      "included": [
+        "일정상 명시된 호텔 및 크루즈 숙박",
+        "일정상 명시된 식사",
+        "공항–호텔–항구 구간 이동 차량",
+        "드림투어 전담 인솔자 및 현지 가이드",
+        "일정표에 명시된 관광 및 입장료"
+      ],
+      "excluded": [
+        "국제선 왕복 항공료",
+        "개인 여행자 보험",
+        "가이드/기사 및 선상 팁",
+        "개인 경비 및 기타 선택 옵션 투어"
+      ],
+      "notes": [
+        "상기 일정은 현지 사정 및 기상 상황에 따라 변경될 수 있습니다.",
+        "여권 유효기간은 출발일 기준 6개월 이상 남아 있어야 합니다.",
+        "객실 타입에 따라 추가 요금이 발생할 수 있습니다."
+      ]
+    },
+      "price": {
+        "mode": "from",              
+        "amount": 2599,               
+        "currency": "USD"
+      }
+  },
+  {
+    "id": 4,
+    "slug": "2026-alaska-7n8d",
+    "categories": [
+      { "categorySlug": "cruise", "subcategoryId": "cruise-med" },
+      { "categorySlug": "northamerica", "subcategoryId": "northamerica-canada" }
+    ],
+    "status": "active",
+
+    "title": "2026 알래스카 인사이드 패시지 7박 8일",
+    "shortDescription": "시애틀 출발, 인솔자 동반, 주노·스캐그웨이·케치칸 포함 7박 8일 알래스카 크루즈.",
+    "thumbnailUrl": "https://images.pexels.com/photos/358318/pexels-photo-358318.jpeg",
+    "label": "크루즈 · 알래스카",
+
+    "pills": [
+      "7박 8일",
+      "시애틀 출발",
+      "인솔자 동반",
+      "주노·스캐그웨이·케치칸 포함",
+      "왕복 항공 별도"
+    ],
+
+    "intro": {
+      "blocks": [
+        
+        {
+          "type": "image",
+          "images": [
+            {
+              "url": "img/detail-page-1.jpg",
+              "alt": "알래스카 빙하 전경",
+              "caption": ""
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "title": "상품 하이라이트",
+          "body": "알래스카의 대표 항구 도시와 빙하를 한 번에 둘러보는 7박 8일 크루즈 일정입니다. 시애틀 출발로 접근성이 좋고, 드림투어 인솔자가 전 일정 동행하여 편안하게 여행하실 수 있습니다."
+        }
+      ]
+    },
+
+    "itinerary": [
+    {
+      "dayNumber": 1,
+      "images": [
+        {
+          "url": "https://example.com/day1-port.jpg",
+          "alt": "시애틀 크루즈 터미널 전경"
+        }
+      ],
+      "contents": [
+        "시애틀 공항 도착 후 가이드 미팅",
+        "크루즈 터미널로 이동",
+        {"city":"juneau"},
+        "크루즈 승선 수속 및 객실 입실",
+        "선내 오리엔테이션, 안전 교육 및 휴식",
+        {"city":"barcelona"}
+      ],
+      "meals": {
+        "breakfast": "불포함",
+        "lunch": "선내식",
+        "dinner": "선내식"
+      },
+      "hotel": {
+        "type": "cruise",
+        "name": "선내박",
+        "description": "선택하신 객실 타입으로 크루즈 첫날 숙박."
+      }
+    }
+  ],
+    "details": {
+      "included": [
+        "일정상 명시된 호텔 및 크루즈 숙박",
+        "일정상 명시된 식사",
+        "공항–호텔–항구 구간 이동 차량",
+        "드림투어 전담 인솔자 및 현지 가이드",
+        "일정표에 명시된 관광 및 입장료"
+      ],
+      "excluded": [
+        "국제선 왕복 항공료",
+        "개인 여행자 보험",
+        "가이드/기사 및 선상 팁",
+        "개인 경비 및 기타 선택 옵션 투어"
+      ],
+      "notes": [
+        "상기 일정은 현지 사정 및 기상 상황에 따라 변경될 수 있습니다.",
+        "여권 유효기간은 출발일 기준 6개월 이상 남아 있어야 합니다.",
+        "객실 타입에 따라 추가 요금이 발생할 수 있습니다."
+      ]
+    },
+      "price": {
+        "mode": "fixed",              
+        "amount": 999,
+        "currency": "USD"
+
+      }
+  }
+]

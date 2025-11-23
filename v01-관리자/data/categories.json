@@ -1,0 +1,59 @@
+{
+  "cruise": {
+    "slug": "cruise",
+    "name": "크루즈",
+    "pageTitle": "크루즈 상품 | 드림투어",
+    "description": "출발지·지역별 크루즈 상품을 한 눈에 보실 수 있습니다.",
+    "subcategories": [
+      { "id": "cruise-alaska", "name": "알래스카" },
+      { "id": "cruise-med", "name": "유럽/지중해" },
+      { "id": "cruise-asia", "name": "아시아" },
+      { "id": "cruise-mexico", "name": "멕시코" },
+      { "id": "cruise-caribbean", "name": "카리브해/바하마" },
+      { "id": "cruise-northamerica", "name": "미국/캐나다" },
+      { "id": "cruise-arabia", "name": "아라비아" }
+    ]
+  },
+  "northamerica": {
+    "slug": "northamerica",
+    "name": "미국/캐나다",
+    "pageTitle": "미국/캐나다 상품 | 드림투어",
+    "description": "미국/캐나다 대표 여행 상품입니다.",
+    "subcategories": [
+      { "id": "northamerica-west", "name": "미서부" },
+      { "id": "northamerica-east", "name": "미동부" },
+      { "id": "northamerica-canada", "name": "캐나다" }
+    ]
+  },
+  "europe": {
+    "slug": "europe",
+    "name": "유럽",
+    "pageTitle": "유럽 상품 | 드림투어",
+    "description": "유럽의 인기 도시와 일주 상품입니다.",
+    "subcategories": [
+      { "id": "europe-west", "name": "서유럽" },
+      { "id": "europe-east", "name": "동유럽" }
+    ]
+  },
+  "asia": {
+    "slug": "asia",
+    "name": "아시아/한국",
+    "pageTitle": "아시아/한국 상품 | 드림투어",
+    "description": "한국·일본·동남아 대표 여행 코스입니다.",
+    "subcategories": [
+      { "id": "asia-korea", "name": "한국" },
+      { "id": "asia-japan", "name": "일본" },
+      { "id": "asia-seasia", "name": "동남아" }
+    ]
+  },
+  "latam": {
+    "slug": "latam",
+    "name": "중남미",
+    "pageTitle": "중남 상품 | 드림투어",
+    "description": "칸쿤·코스타리카 등 인기 휴양지 상품입니다.",
+    "subcategories": [
+      { "id": "latam-cancun", "name": "칸쿤" },
+      { "id": "latam-costarica", "name": "코스타리카" }
+    ]
+  }
+}

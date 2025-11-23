@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>도시 등록/수정 | 드림투어 Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- 상단 헤더 -->
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-logo">Dream Tour Admin</div>
+      <nav class="admin-nav">
+        <a href="index.html">대시보드</a>
+        <a href="inquiries.html">문의관리</a>
+        <a href="products.html">상품</a>
+        <a href="product-itinerary.html">일정표</a>
+        <a href="cities.html" class="active">도시</a>
+        <a href="categories.html">카테고리</a>
+        <a href="hot-keywords.html">인기검색어</a>
+        <a href="company.html">회사소개</a>
+        <a href="notices.html">공지</a>
+        <a href="reviews.html">후기</a>
+        <a href="cruise101.html">크루즈101</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-container">
+      <h1 class="admin-page-title" id="pageTitle">도시 등록</h1>
+
+      <section class="admin-section">
+        <div class="admin-box">
+          <form id="cityForm">
+            <!-- 한글 이름 -->
+            <div class="admin-form-row">
+              <label for="nameKo" class="admin-label">한글 이름</label>
+              <input type="text" id="nameKo" class="admin-input" placeholder="예: 주노" required />
+            </div>
+
+            <!-- 영문 이름 -->
+            <div class="admin-form-row">
+              <label for="nameEn" class="admin-label">영문 이름</label>
+              <input type="text" id="nameEn" class="admin-input" placeholder="예: Juneau" required />
+              <p class="admin-text-xs" style="color:#6b7280;">
+                영문 이름을 기준으로 <code>cityKey</code>가 자동 생성됩니다.
+              </p>
+            </div>
+
+            <!-- cityKey: 자동 생성, 수정 불가 -->
+            <div class="admin-form-row">
+              <label class="admin-label">cityKey (자동)</label>
+              <input
+                type="text"
+                id="key"
+                class="admin-input"
+                placeholder="영문 이름 입력 시 자동 생성"
+                disabled
+              />
+              <p class="admin-text-xs" style="color:#6b7280;">
+                영문 이름을 기반으로 자동 생성되며, 중복 시 <code>-2</code>, <code>-3</code> 등이 붙습니다.
+              </p>
+            </div>
+
+            <!-- 이미지 URL -->
+            <div class="admin-form-row">
+              <label for="imgUrl" class="admin-label">이미지 URL (선택)</label>
+              <input
+                type="url"
+                id="imgUrl"
+                class="admin-input"
+                placeholder="https:// 로 시작하는 이미지 주소"
+              />
+              <p class="admin-text-xs" style="color:#6b7280;">
+                추천 비율: 3:2 또는 16:9, 가로 최소 800px 이상.<br/>
+                아래 파일 업로드를 사용하면 URL 없이도 저장 가능합니다.
+              </p>
+            </div>
+
+            <!-- 이미지 업로드 -->
+            <div class="admin-form-row">
+              <label class="admin-label">이미지 업로드 (선택)</label>
+              <input type="file" id="imgFile" accept="image/*" class="admin-input" />
+              <p class="admin-text-xs" style="color:#6b7280;">
+                업로드 시 이 이미지가 우선 사용되며, 내부적으로 Data URL로 저장됩니다.
+                (실제 운영에서는 별도 업로드 서버를 붙이면 됨)
+              </p>
+              <div id="imgPreviewWrap" style="margin-top:8px;display:none;">
+                <p class="admin-text-xs" style="margin-bottom:4px;">미리보기</p>
+                <img id="imgPreview" alt="미리보기"
+                     style="max-width:240px;max-height:160px;border-radius:6px;object-fit:cover;border:1px solid #e5e7eb;" />
+              </div>
+            </div>
+
+            <!-- description -->
+            <div class="admin-form-row">
+              <label for="description" class="admin-label">설명 (선택)</label>
+              <textarea
+                id="description"
+                class="admin-textarea"
+                rows="5"
+                placeholder="이 도시에 대한 설명을 입력하세요."
+              ></textarea>
+            </div>
+
+            <!-- 폼 버튼 -->
+            <div class="admin-form-actions">
+              <button type="submit" class="admin-btn primary">저장</button>
+              <button type="button" class="admin-btn ghost" onclick="history.back();">취소</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const LS_KEY_CITIES = "admin_cities";
+    let cities = [];
+    let editId = null; // 수정 모드인지 여부
+    let uploadedImageData = null; // 파일 업로드 데이터 (data URL)
+
+    function loadCities() {
+      const raw = localStorage.getItem(LS_KEY_CITIES);
+      if (!raw) {
+        cities = [];
+        return;
+      }
+      try {
+        const arr = JSON.parse(raw);
+        cities = Array.isArray(arr) ? arr : [];
+      } catch {
+        cities = [];
+      }
+    }
+
+    function saveCities() {
+      localStorage.setItem(LS_KEY_CITIES, JSON.stringify(cities));
+    }
+
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    // 영문 이름으로부터 기본 key 생성
+    function generateBaseKey(str) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, "")  // 영문, 숫자, 공백, 하이픈만
+        .replace(/\s+/g, "-");         // 공백 → 하이픈
+    }
+
+    // key 충돌 시 -2, -3... 붙여서 유니크한 key 생성
+    function makeUniqueKey(baseKey, currentId = null) {
+      if (!baseKey) return "";
+
+      let key = baseKey;
+      let suffix = 2;
+
+      const exists = (k) =>
+        cities.some(c => c.key === k && c.id !== currentId);
+
+      while (exists(key)) {
+        key = baseKey + "-" + suffix;
+        suffix++;
+      }
+      return key;
+    }
+
+    function initForm() {
+      loadCities();
+
+      const idParam = getQueryParam("id");
+      if (idParam) {
+        editId = Number(idParam);
+      }
+
+      const pageTitle = document.getElementById("pageTitle");
+      const nameKoInput = document.getElementById("nameKo");
+      const nameEnInput = document.getElementById("nameEn");
+      const keyInput = document.getElementById("key");
+      const imgUrlInput = document.getElementById("imgUrl");
+      const imgFileInput = document.getElementById("imgFile");
+      const imgPreviewWrap = document.getElementById("imgPreviewWrap");
+      const imgPreview = document.getElementById("imgPreview");
+      const descInput = document.getElementById("description");
+
+      // 수정 모드: 기존 데이터 채우기
+      if (editId != null && !Number.isNaN(editId)) {
+        const city = cities.find(c => c.id === editId);
+        if (city) {
+          pageTitle.textContent = "도시 수정";
+
+          nameKoInput.value = city.nameKo || "";
+          nameEnInput.value = city.nameEn || "";
+          keyInput.value = city.key || "";
+          imgUrlInput.value = city.img && city.img.startsWith("data:")
+            ? ""  // data URL이면 URL칸은 비움
+            : (city.img || "");
+          descInput.value = city.description || "";
+
+          // data URL 또는 일반 이미지 모두 프리뷰
+          if (city.img) {
+            imgPreview.src = city.img;
+            imgPreviewWrap.style.display = "block";
+          }
+        }
+      }
+
+      // 영문 이름 변경 시 → cityKey 자동 생성 + 중복 체크
+      nameEnInput.addEventListener("input", () => {
+        const base = generateBaseKey(nameEnInput.value);
+        const unique = makeUniqueKey(base, editId);
+        keyInput.value = unique;
+      });
+
+      // 이미지 파일 업로드 처리
+      imgFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) {
+          uploadedImageData = null;
+          imgPreviewWrap.style.display = "none";
+          imgPreview.src = "";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          uploadedImageData = ev.target.result; // data URL
+          imgPreview.src = uploadedImageData;
+          imgPreviewWrap.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // 폼 submit 처리
+      const form = document.getElementById("cityForm");
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const nameKo = nameKoInput.value.trim();
+        const nameEn = nameEnInput.value.trim();
+        let key = keyInput.value.trim();
+        const imgUrl = imgUrlInput.value.trim();
+        const description = descInput.value.trim();
+
+        if (!nameKo || !nameEn) {
+          alert("한글 이름과 영문 이름을 모두 입력해 주세요.");
+          return;
+        }
+
+        // key가 비었거나 영문 이름이 바뀌었을 가능성이 있으면 재생성
+        if (!key) {
+          const base = generateBaseKey(nameEn);
+          key = makeUniqueKey(base, editId);
+          keyInput.value = key;
+        }
+
+        if (!key) {
+          alert("cityKey 생성에 실패했습니다. 영문 이름을 다시 확인해 주세요.");
+          return;
+        }
+
+        // 최종 img 선택: 업로드 > URL
+        const finalImg = uploadedImageData || imgUrl || "";
+
+        const imgAlt = nameKo; // 자동으로 한글 이름
+
+        // name 필드: "한글 영문" 조합
+        const nameCombined = (nameKo + " " + nameEn).trim();
+
+        if (editId != null && !Number.isNaN(editId)) {
+          // 수정 모드
+          const idx = cities.findIndex(c => c.id === editId);
+          if (idx !== -1) {
+            cities[idx] = {
+              ...cities[idx],
+              key,
+              nameKo,
+              nameEn,
+              name: nameCombined,
+              img: finalImg,
+              imgAlt,
+              description
+            };
+          }
+        } else {
+          // 새로 생성
+          const newId =
+            cities.length > 0
+              ? Math.max(...cities.map(c => c.id || 0)) + 1
+              : 1;
+
+          const newCity = {
+            id: newId,
+            key,
+            nameKo,
+            nameEn,
+            name: nameCombined,
+            img: finalImg,
+            imgAlt,
+            description
+          };
+          cities.push(newCity);
+        }
+
+        saveCities();
+        alert("저장되었습니다.");
+        location.href = "cities.html";
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", initForm);
+  </script>
+</body>
+</html>

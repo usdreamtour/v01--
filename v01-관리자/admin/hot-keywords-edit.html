@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>인기검색어 편집 | 드림투어 Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-logo">Dream Tour Admin</div>
+      <nav class="admin-nav">
+        <a href="index.html">대시보드</a>
+        <a href="inquiries.html">문의관리</a>
+        <a href="products.html">상품</a>
+        <a href="product-itinerary.html">일정표</a>
+        <a href="cities.html">도시</a>
+        <a href="categories.html">카테고리</a>
+        <a href="hot-keywords.html" class="active">인기검색어</a>
+        <a href="company.html">회사소개</a>
+        <a href="notices.html">공지</a>
+        <a href="reviews.html">후기</a>
+        <a href="cruise101.html">크루즈101</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-container">
+      <div class="admin-page-header-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <h1 class="admin-page-title" id="pageTitle">인기검색어 추가</h1>
+        <button type="button" class="admin-btn" onclick="location.href='hot-keywords.html'">
+          ← 목록으로
+        </button>
+      </div>
+
+      <section class="admin-section">
+        <div class="admin-box">
+          <form id="hotKeywordForm" class="admin-form">
+            <input type="hidden" id="hkId" />
+
+            <div class="admin-form-row">
+              <label for="hkText">표시 문구 (text)</label>
+              <input type="text" id="hkText" class="admin-input" required
+                     placeholder="예: 알래스카 크루즈 특가 🔥" />
+            </div>
+
+            <div class="admin-form-row">
+              <label for="hkUrl">이동 URL</label>
+              <input type="text" id="hkUrl" class="admin-input" required
+                     placeholder="예: product-detail.html?slug=2026-alaska-7n8d" />
+            </div>
+
+            <div class="admin-form-row inline">
+              <label for="hkOrder">순서 (옵션)</label>
+              <input type="number" id="hkOrder" class="admin-input small" min="1" placeholder="1" />
+              <label class="admin-checkbox-label">
+                <input type="checkbox" id="hkEnabled" checked />
+                사용 여부 (enabled)
+              </label>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="admin-btn primary" id="btnSave">저장</button>
+              <button type="button" class="admin-btn" id="btnCancel">취소</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const LS_KEY = "admin_hot_keywords";
+    let hotKeywords = [];
+
+    function loadFromLocalStorage() {
+      const raw = localStorage.getItem(LS_KEY);
+      if (!raw) {
+        hotKeywords = [];
+        return;
+      }
+      try {
+        hotKeywords = JSON.parse(raw);
+        if (!Array.isArray(hotKeywords)) hotKeywords = [];
+      } catch {
+        hotKeywords = [];
+      }
+    }
+
+    function saveToLocalStorage() {
+      localStorage.setItem(LS_KEY, JSON.stringify(hotKeywords));
+    }
+
+    function getNextId() {
+      if (!hotKeywords.length) return 1;
+      return Math.max(...hotKeywords.map(k => k.id || 0)) + 1;
+    }
+
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function fillFormForEdit(id) {
+      const item = hotKeywords.find(k => k.id === id);
+      if (!item) return;
+
+      document.getElementById("hkId").value = String(item.id);
+      document.getElementById("hkText").value = item.text || "";
+      document.getElementById("hkUrl").value = item.url || "";
+      document.getElementById("hkOrder").value = item.order ?? "";
+      document.getElementById("hkEnabled").checked = item.enabled !== false;
+
+      document.getElementById("pageTitle").textContent = "인기검색어 수정";
+      document.getElementById("btnSave").textContent = "수정 저장";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadFromLocalStorage();
+
+      const idParam = getQueryParam("id");
+      if (idParam) {
+        const idNum = Number(idParam);
+        if (!Number.isNaN(idNum)) {
+          fillFormForEdit(idNum);
+        }
+      }
+
+      document.getElementById("hotKeywordForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const idVal = document.getElementById("hkId").value.trim();
+        const text = document.getElementById("hkText").value.trim();
+        const url = document.getElementById("hkUrl").value.trim();
+        const orderRaw = document.getElementById("hkOrder").value.trim();
+        const enabled = document.getElementById("hkEnabled").checked;
+        const order = orderRaw ? Number(orderRaw) : undefined;
+
+        if (!text || !url) {
+          alert("텍스트와 URL은 필수입니다.");
+          return;
+        }
+
+        if (idVal) {
+          // 수정
+          const idNum = Number(idVal);
+          const item = hotKeywords.find(k => k.id === idNum);
+          if (item) {
+            item.text = text;
+            item.url = url;
+            item.enabled = enabled;
+            item.order = order;
+          }
+        } else {
+          // 신규
+          const newItem = {
+            id: getNextId(),
+            text,
+            url,
+            enabled,
+            order
+          };
+          hotKeywords.push(newItem);
+        }
+
+        saveToLocalStorage();
+        alert("저장되었습니다.");
+        location.href = "hot-keywords.html";
+      });
+
+      document.getElementById("btnCancel").addEventListener("click", () => {
+        history.back();
+      });
+    });
+  </script>
+</body>
+</html>

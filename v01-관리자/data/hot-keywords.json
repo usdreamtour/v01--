@@ -1,0 +1,28 @@
+[
+  {
+    "id": 1,
+    "text": "드림투어는 오늘도 항해중 🚢",
+    "url": "usdreamtour.com",
+    "enabled": true,
+    "order": 1
+  },
+  {
+    "id": 2,
+    "text": "알래스카 크루즈 특가 🔥",
+    "url": "product-detail.html?slug=2026-alaska-7n8d",
+    "enabled": true,
+    "order": 2
+  },
+  {
+    "id": 3,
+    "text": "지중해 크루즈 베스트 👍",
+    "url": "product-detail.html?slug=2026-med-10n",
+    "enabled": true
+  },
+  {
+    "id": 4,
+    "text": "testing",
+    "url": "test",
+    "enabled": true
+  }
+]

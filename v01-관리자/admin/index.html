@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dream Tour Admin - 대시보드</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- 상단 헤더 -->
+  <div id="admin-header"></div>
+
+  <!-- 메인 -->
+  <main class="admin-main">
+    <h1 class="page-title">대시보드</h1>
+    <p class="page-sub">오늘의 예약/조회 현황과 주요 알림을 한 눈에 확인하세요.</p>
+
+    <section class="dashboard-grid">
+      <!-- 상단 3개 카드 -->
+      <article class="card">
+        <div>
+          <div class="card-header">
+            오늘 예약 수
+            <small>실시간</small>
+          </div>
+          <div class="card-main-number">24건</div>
+          <p class="card-desc">어제 같은 시간 대비 +6건 증가</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-header">
+            오늘 페이지 조회수
+            <small>상품 상세 포함</small>
+          </div>
+          <div class="card-main-number">3,482</div>
+          <p class="card-desc">인기 상품: 앵커리지·시애틀 알래스카 크루즈</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-header">
+            대기 중 문의
+            <small>상담 필요</small>
+          </div>
+          <div class="card-main-number">7건</div>
+          <p class="card-desc">카카오톡 4건 · 이메일 3건</p>
+        </div>
+      </article>
+
+      <!-- 두 번째 줄: 좌측 넓은 카드(최근 등록 상품 등) -->
+      <article class="card card-span-2">
+        <div class="card-header">
+          최근 등록/수정된 상품
+          <small>최근 7일</small>
+        </div>
+        <div class="card-desc">
+          • [단 2회 출발] 앵커리지-시애틀 알래스카 크루즈 9박 10일<br />
+          • 3월 서지중해 크루즈 8박 9일<br />
+          • 2월 멕시코 크루즈 7박 8일 (항공 포함 특가)
+        </div>
+      </article>
+
+      <!-- 두 번째 줄: 오른쪽 좁은 카드(빠른 버튼 영역 느낌) -->
+      <article class="card">
+        <div class="card-header">
+          빠른 작업
+          <small>Shortcuts</small>
+        </div>
+        <div class="mini-block-wrap">
+          <div class="mini-block">+ 새 상품 등록</div>
+          <div class="mini-block">오늘 출발 상품 일정표 보기</div>
+        </div>
+      </article>
+
+      <!-- 세 번째 줄: 전체 폭 카드(공지/로그 등) -->
+      <article class="card card-full">
+        <div class="card-header">
+          시스템 알림
+          <small>최근 24시간</small>
+        </div>
+        <div class="card-desc">
+          • 11:20 – 메인 홈페이지 배너 이미지 교체 완료<br />
+          • 10:05 – “알래스카 크루즈 9박 10일” 조회수 250회 돌파<br />
+          • 09:30 – 약관 페이지 수정 (취소 규정 업데이트)<br />
+          • 08:45 – 관리자 계정 1건 신규 생성
+        </div>
+      </article>
+    </section>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      fetch("header.html")
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById("admin-header").innerHTML = html;
+  
+          // active 메뉴 자동 세팅
+          const path = window.location.pathname.split("/").pop();
+          document.querySelectorAll(".admin-top-nav a").forEach(a => {
+            if (a.getAttribute("href") === path) a.classList.add("active");
+            else a.classList.remove("active");
+          });
+        });
+    });
+  </script>
+</body>
+</html>

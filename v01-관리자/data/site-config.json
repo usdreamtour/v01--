@@ -1,0 +1,22 @@
+{
+  "siteName": "드림투어",
+  "siteTitle": "드림투어 | 미주 유일 크루즈 전문 여행사",
+  
+  "logo": {
+    "header": "img/logo/logo-main.png",
+    "footer": "img/logo/logo-main.png"
+  },
+
+  "favicon": "img/favicon.ico",
+
+  "meta": {
+    "description": "미주 유일 크루즈 전문 한인 여행사 드림투어. 알래스카, 지중해, 아시아, 중동 등 전 세계 크루즈 여행 전문.",
+    "keywords": "드림투어, 크루즈, 알래스카, 지중해, 여행사"
+  },
+
+  "socialLinks": {
+    "instagram": "https://instagram.com/dreamtour",
+    "youtube": "https://youtube.com/@dreamtour",
+    "kakao": "https://pf.kakao.com/_xxxxx"
+  }
+}

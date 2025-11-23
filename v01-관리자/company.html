@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>드림투어 소개 | 드림투어</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/common.css" />
+</head>
+<body>
+  <!-- 헤더 -->
+  <div id="site-header"></div>
+
+  <!-- 메인 -->
+  <main class="container">
+
+    <!-- 빵부스러기 -->
+    <div class="breadcrumbs">
+      <a href="index.html">홈</a> > <span>드림투어</span>
+    </div>
+
+    <div class="category-layout">
+      <!-- 왼쪽: 드림투어 사이드바 -->
+      <aside class="category-sidebar">
+        <div class="category-sidebar-box">
+          <div class="category-sidebar-title">드림투어</div>
+          <ul class="category-sub-list" id="generalSidebar">
+            <li class="sub-item" data-section="about">회사소개</li>
+            <li class="sub-item" data-section="notice">안내/공지</li>
+            <li class="sub-item" data-section="faq">질문과 답변</li>
+            <li class="sub-item" data-section="review">여행후기</li>
+            <li class="sub-item" data-section="cruise101">크루즈 여행 101</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- 오른쪽: 메인 컨텐츠 -->
+      <section class="category-main">
+        <div class="category-main-header">
+          <div>
+            <h1 class="category-main-title" id="generalTitle">드림투어 회사소개</h1>
+            <p class="category-main-subtitle" id="generalSubtitle">
+              드림투어에 대해 소개합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 실제 내용이 들어갈 영역 -->
+        <div id="generalContent">
+
+          <!-- 기본: 회사소개 (about) 섹션 예시 -->
+          <article class="about-card">
+            <h2>드림투어는 이런 회사입니다 (예시 텍스트)</h2>
+            <p class="about-lead">
+              이 영역은 관리자 페이지에서 텍스트/이미지로 자유롭게 채워 넣을 수 있는
+              회사 소개 공간입니다.
+            </p>
+            <p>
+              예: 드림투어는 시애틀에 기반을 둔 미주 유일 크루즈 전문 한인 여행사로,
+              알래스카 크루즈 및 전세계 크루즈, 미서부/캐나다, 유럽, 아시아 일주 상품을
+              전문적으로 기획/운영하고 있습니다.
+            </p>
+            <h3>드림투어의 강점 (예시)</h3>
+            <ul class="about-list">
+              <li>알래스카 크루즈 인솔/가이드 경험 누적 ○○일 이상</li>
+              <li>직접 보유 차량을 이용한 시애틀/미서부 전용 투어 운영</li>
+              <li>한글 안내서, 일정표, 선내 가이드북 제공</li>
+            </ul>
+            <p>
+              실제 운영 시에는 이 영역을 관리자 페이지에서 HTML로 저장해두고,
+              API나 JSON을 통해 불러와서 렌더링하면 됩니다.
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+    
+  </main>
+
+  <!-- 푸터 -->
+  <div id="site-footer"></div>
+
+  <script>
+    // ✅ 헤더 내비게이션 카테고리 JSON에서 생성
+    async function initHeaderNav() {
+      const nav = document.getElementById("mainNav");
+      if (!nav) return;
+
+      try {
+        const resp = await fetch("data/categories.json");
+        const categories = await resp.json();
+
+        nav.innerHTML = "";
+
+        Object.values(categories).forEach(cat => {
+          const hasSub = Array.isArray(cat.subcategories) && cat.subcategories.length > 0;
+
+          const li = document.createElement("li");
+          li.className = "nav-item" + (hasSub ? " has-sub" : "");
+
+          const a = document.createElement("a");
+          a.href = `category.html?cat=${encodeURIComponent(cat.slug)}`;
+          a.textContent = cat.name || "";
+          a.className = "nav-link";
+          li.appendChild(a);
+
+          if (hasSub) {
+            const subUl = document.createElement("ul");
+            subUl.className = "nav-sub";
+
+            cat.subcategories.forEach(sub => {
+              const subLi = document.createElement("li");
+              const subA = document.createElement("a");
+              subA.textContent = sub.name || "";
+              subA.href = `category.html?cat=${encodeURIComponent(cat.slug)}&sub=${encodeURIComponent(sub.id)}`;
+              subLi.appendChild(subA);
+              subUl.appendChild(subLi);
+            });
+
+            li.appendChild(subUl);
+          }
+
+          nav.appendChild(li);
+        });
+
+        // 끝에 고정 메뉴 두 개
+        const quoteLi = document.createElement("li");
+        quoteLi.className = "nav-item";
+        quoteLi.innerHTML = `<a href="quote.html" class="nav-link">견적문의</a>`;
+        nav.appendChild(quoteLi);
+
+
+      } catch (err) {
+        console.error("카테고리 내비게이션 로드 에러:", err);
+      }
+    }
+
+    // ✅ header/footer 불러오기
+    async function loadPartials() {
+      try {
+        const [headerResp, footerResp] = await Promise.all([
+          fetch("partials/header.html"),
+          fetch("partials/footer.html"),
+        ]);
+
+        const headerHtml = await headerResp.text();
+        const footerHtml = await footerResp.text();
+
+        document.getElementById("site-header").innerHTML = headerHtml;
+        document.getElementById("site-footer").innerHTML = footerHtml;
+
+        // 연도 자동
+        const yearEl = document.getElementById("year");
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+
+        // 모바일 메뉴 토글
+        const toggleBtn = document.querySelector(".menu-toggle");
+        const navList = document.getElementById("mainNav");
+        if (toggleBtn && navList) {
+          toggleBtn.addEventListener("click", () => {
+            navList.classList.toggle("open");
+          });
+        }
+
+        // 스크롤 시 헤더 효과 + 작은 네비 숨김
+        window.addEventListener("scroll", function () {
+          const header = document.querySelector("header");
+          const subHeader = document.querySelector(".sub-header-bar");
+          if (header) {
+            if (window.scrollY > 20) header.classList.add("scrolled");
+            else header.classList.remove("scrolled");
+          }
+          if (subHeader) {
+            if (window.scrollY > 50) subHeader.classList.add("hide");
+            else subHeader.classList.remove("hide");
+          }
+        });
+
+        // 헤더 로드 후 내비 생성
+        initHeaderNav();
+      } catch (err) {
+        console.error("헤더/푸터 로드 에러:", err);
+      }
+    }
+
+    // ✅ URL에서 section 값 읽기
+    function getSectionFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const sec = params.get("section");
+      return sec || "about";
+    }
+
+
+ // === 공지 / 후기 JSON 캐시 ===
+ let cachedNotices = null;
+    let cachedReviews = null;
+
+    async function loadNotices() {
+      if (!cachedNotices) {
+        const resp = await fetch("data/notices.json");
+        cachedNotices = await resp.json();
+      }
+      return cachedNotices;
+    }
+
+    async function loadReviews() {
+      if (!cachedReviews) {
+        const resp = await fetch("data/reviews.json");
+        cachedReviews = await resp.json();
+      }
+      return cachedReviews;
+    }
+
+    // ✅ 섹션별 UI 렌더링
+    async function renderSection(section) {
+      const titleEl = document.getElementById("generalTitle");
+      const subEl = document.getElementById("generalSubtitle");
+      const contentEl = document.getElementById("generalContent");
+      if (!contentEl) return;
+
+      // 사이드바 active 처리
+      const sidebar = document.getElementById("generalSidebar");
+      if (sidebar) {
+        sidebar.querySelectorAll(".sub-item").forEach(li => {
+          li.classList.toggle("active", li.dataset.section === section);
+        });
+      }
+
+      // 섹션별 내용
+      if (section === "about") {
+        titleEl.textContent = "드림투어 회사소개";
+        subEl.textContent = "드림투어에 대해 소개합니다.";
+
+        contentEl.innerHTML = `
+          <article class="about-card">
+            <h2>드림투어는 이런 회사입니다</h2>
+            <p class="about-lead">
+              이 영역은 관리자 페이지에서 텍스트/이미지로 자유롭게 채워 넣을 수 있는
+              회사 소개 공간입니다.
+            </p>
+            <p>
+              예: 드림투어는 시애틀에 기반을 둔 미주 유일 크루즈 전문 한인 여행사로,
+              알래스카 크루즈 및 전세계 크루즈, 미서부/캐나다, 유럽, 아시아 일주 상품을
+              전문적으로 기획/운영하고 있습니다.
+            </p>
+            <h3>드림투어의 강점</h3>
+            <ul class="about-list">
+              <li>알래스카 크루즈 인솔/가이드 경험 누적 ○○일 이상</li>
+              <li>직접 보유 차량을 이용한 시애틀/미서부 전용 투어 운영</li>
+              <li>한글 안내서, 일정표, 선내 가이드북 제공</li>
+            </ul>
+            <p>
+              실제 운영 시에는 이 내용을 DB나 JSON에서 불러와서 이 영역에 그대로 넣어주면 됩니다.
+            </p>
+          </article>
+        `;
+      } else if (section === "notice") {
+        titleEl.textContent = "안내 및 공지";
+        subEl.textContent = "드림투어의 중요한 안내와 공지사항입니다.";
+
+        const notices = await loadNotices();
+
+        const cardsHtml = notices.map(n => `
+          <article class="post-card">
+            <div class="post-card-thumb"
+                 style="background-image:url('${n.thumbnailUrl || ""}');"></div>
+            <div class="post-card-body">
+              <h3 class="post-card-title">${n.title}</h3>
+              <div class="post-card-meta">
+                <span>${n.date}</span>
+                <span>조회수 ${n.views}</span>
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        contentEl.innerHTML = `
+          <section>
+            <div class="post-section-header">
+              <div>
+                <p>중요한 공지사항과 안내를 모아두었습니다.</p>
+              </div>
+            </div>
+            <div class="post-grid">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      } else if (section === "faq") {
+        titleEl.textContent = "질문과 답변";
+        subEl.textContent = "자주 묻는 질문은 준비 중입니다.";
+
+        contentEl.innerHTML = `
+          <div class="blog-content-box">
+            <h2>질문과 답변</h2>
+            <p>현재 온라인 문의/FAQ는 준비 중입니다. 궁금하신 점은 대표번호 또는 카카오 채널로 문의해주세요.</p>
+          </div>
+        `;
+   } else if (section === "review") {
+        titleEl.textContent = "여행후기";
+        subEl.textContent = "드림투어와 함께한 고객님의 실제 후기를 만나보세요.";
+
+        const reviews = await loadReviews();
+
+        const cardsHtml = reviews.map(r => `
+          <article class="post-card">
+            <div class="post-card-thumb"
+                 style="background-image:url('${r.thumbnailUrl || ""}');"></div>
+            <div class="post-card-body">
+              <h3 class="post-card-title">${r.title}</h3>
+              <div class="post-card-meta">
+                <span>${r.author}</span>
+                <span>${r.date}</span>
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        contentEl.innerHTML = `
+          <section>
+            <div class="post-section-header">
+              <div>
+                <p>고객님들의 따뜻한 리뷰는 직원들에게 큰 힘이 됩니다.</p>
+              </div>
+              <div>
+                <button type="button" class="btn-primary">
+                  + 새 글 쓰기
+                </button>
+              </div>
+            </div>
+            <div class="post-grid">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+        }else if (section === "cruise101") {
+  titleEl.textContent = "크루즈 정보";
+  subEl.textContent = "드림투어와 함께한 고객님의 실제 후기를 만나보세요.";
+
+  // 추후: data/reviews.json 을 fetch 해서 map()으로 렌더링
+  contentEl.innerHTML = `
+    <section>
+      
+
+
+      <div class="post-grid">
+        <article class="post-card">
+          <div class="post-card-thumb"
+               style="background-image:url('https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg');"></div>
+          <div class="post-card-body">
+            <h3 class="post-card-title">정말 좋았던 알래스카 크루즈, 부모님과의 첫 크루즈 여행</h3>
+            <div class="post-card-meta">
+              <span>김○○ 님</span>
+              <span>2025-08-12</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-card-thumb"
+               style="background-image:url('https://images.pexels.com/photos/358319/pexels-photo-358319.jpeg');"></div>
+          <div class="post-card-body">
+            <h3 class="post-card-title">겨울 밴프 & 록키 투어 완전 추천합니다! 눈 덮인 설경이 진짜 예술</h3>
+            <div class="post-card-meta">
+              <span>Park ○○ 님</span>
+              <span>2025-01-20</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-card-thumb"
+               style="background-image:url('https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg');"></div>
+          <div class="post-card-body">
+            <h3 class="post-card-title">짧지만 알찼던 서유럽 크루즈 + 로마 1박 일정 후기</h3>
+            <div class="post-card-meta">
+              <span>Lee ○○ 님</span>
+              <span>2024-11-05</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  `;
+}
+
+    }
+
+    // ✅ 페이지 초기화
+    function initGeneralPage() {
+      const sidebar = document.getElementById("generalSidebar");
+      if (sidebar) {
+        sidebar.addEventListener("click", (e) => {
+          const li = e.target.closest(".sub-item");
+          if (!li) return;
+          const section = li.dataset.section;
+          // URL도 바꿔주고
+          const url = new URL(window.location.href);
+          url.searchParams.set("section", section);
+          window.history.pushState({}, "", url);
+          // 내용 렌더링
+          renderSection(section);
+        });
+      }
+
+      // 처음 로드 시 URL 기준으로 섹션 렌더링
+      const initialSection = getSectionFromUrl();
+      renderSection(initialSection);
+    }
+
+    function initHotKeywords() {
+  const btn = document.querySelector(".hot-item");
+  if (!btn) return;
+
+  const hotList = [
+    { text: "알래스카 크루즈 특가 🔥", url: "product-detail.html?id=alaska" },
+    { text: "지중해 크루즈 베스트 👍", url: "product-detail.html?id=med" },
+    { text: "서부 캐나다 록키 추천 🏔️", url: "product-detail.html?id=rocky" },
+    { text: "유럽+지중해 패키지 ⚓", url: "product-detail.html?id=europe" }
+  ];
+
+  let index = 0;
+
+  // 최초 표시
+  btn.textContent = hotList[index].text;
+  btn.dataset.url = hotList[index].url;
+  btn.classList.add("show");
+
+  // 클릭 시 이동
+  btn.addEventListener("click", () => {
+    if (btn.dataset.url) location.href = btn.dataset.url;
+  });
+
+  // 순환
+  setInterval(() => {
+    btn.classList.remove("show");
+
+    setTimeout(() => {
+      index = (index + 1) % hotList.length;
+      btn.textContent = hotList[index].text;
+      btn.dataset.url = hotList[index].url;
+      btn.classList.add("show");
+    }, 200);
+  }, 3000);
+}
+
+ 
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadPartials();
+      initGeneralPage();
+      initHotKeywords();
+    });
+
+    // 뒤로가기/앞으로가기 시 섹션 상태 유지
+    window.addEventListener("popstate", () => {
+      const sec = getSectionFromUrl();
+      renderSection(sec);
+    });
+  </script>
+</body>
+</html>

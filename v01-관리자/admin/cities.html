@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>도시 관리 | 드림투어 Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- 상단 헤더 -->
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-logo">Dream Tour Admin</div>
+      <nav class="admin-nav">
+        <a href="index.html">대시보드</a>
+        <a href="inquiries.html">문의관리</a>
+        <a href="products.html">상품</a>
+        <a href="product-itinerary.html">일정표</a>
+        <a href="cities.html" class="active">도시</a>
+        <a href="categories.html">카테고리</a>
+        <a href="hot-keywords.html">인기검색어</a>
+        <a href="company.html">회사소개</a>
+        <a href="notices.html">공지</a>
+        <a href="reviews.html">후기</a>
+        <a href="cruise101.html">크루즈101</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-container">
+      <h1 class="admin-page-title">도시 관리</h1>
+
+      <!-- 설명 + 버튼 -->
+      <section class="admin-section">
+        <div class="admin-box">
+          <div class="admin-box-title-row">
+            <div>
+              <h2 class="admin-box-title">도시 목록</h2>
+              <p class="admin-text-sm">
+                일정표에서 사용하는 <strong>도시 정보(cities.json)</strong>를 관리합니다.
+              </p>
+            </div>
+            <div class="admin-box-actions">
+              <button type="button" class="admin-btn primary"
+                      onclick="location.href='cities-edit.html'">
+                + 새 도시 등록
+              </button>
+              <button type="button" class="admin-btn ghost" id="btnExportJson">
+                JSON 내보내기
+              </button>
+              <button type="button" class="admin-btn ghost danger" id="btnClearAll">
+                전체 삭제
+              </button>
+            </div>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th style="width:60px;">ID</th>
+                <th style="width:150px;">cityKey</th>
+                <th>한글 이름</th>
+                <th>영문 이름</th>
+                <th style="width:120px;">이미지</th>
+                <th>설명</th>
+                <th style="width:140px;">액션</th>
+              </tr>
+            </thead>
+            <tbody id="cityTableBody">
+              <!-- JS 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- JSON 출력 영역 -->
+      <section class="admin-section" id="jsonOutputSection" style="display:none;">
+        <div class="admin-box">
+          <h2 class="admin-box-title">생성된 cities.json</h2>
+          <textarea id="jsonOutput" class="admin-textarea" rows="14" readonly></textarea>
+          <div class="admin-form-actions" style="margin-top:8px;">
+            <button type="button" class="admin-btn primary" id="btnCopyJson">JSON 복사</button>
+            <button type="button" class="admin-btn" id="btnHideJson">닫기</button>
+            <button type="button" class="admin-btn ghost" id="btnDownloadJson">파일 다운로드</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const LS_KEY_CITIES = "admin_cities";
+
+    /** @type {{id:number,key:string,nameKo:string,nameEn:string,name:string,img?:string,imgAlt?:string,description?:string}[]} */
+    let cities = [];
+
+    function loadCities() {
+      const raw = localStorage.getItem(LS_KEY_CITIES);
+      if (!raw) {
+        cities = [];
+        return;
+      }
+      try {
+        const arr = JSON.parse(raw);
+        cities = Array.isArray(arr) ? arr : [];
+      } catch {
+        cities = [];
+      }
+    }
+
+    function saveCities() {
+      localStorage.setItem(LS_KEY_CITIES, JSON.stringify(cities));
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("cityTableBody");
+      tbody.innerHTML = "";
+
+      if (!cities.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        tr.className = "empty-row";
+        td.colSpan = 7;
+        td.style.textAlign = "center";
+        td.textContent = "등록된 도시가 없습니다. 우측 상단의 '새 도시' 버튼으로 추가해 주세요.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      // id 기준 정렬
+      const sorted = cities.slice().sort((a, b) => (a.id || 0) - (b.id || 0));
+
+      sorted.forEach(city => {
+        const tr = document.createElement("tr");
+
+        const tdId = document.createElement("td");
+        tdId.textContent = city.id ?? "";
+        tr.appendChild(tdId);
+
+        const tdKey = document.createElement("td");
+        tdKey.textContent = city.key || "";
+        tr.appendChild(tdKey);
+
+        const tdKo = document.createElement("td");
+        tdKo.textContent = city.nameKo || "";
+        tr.appendChild(tdKo);
+
+        const tdEn = document.createElement("td");
+        tdEn.textContent = city.nameEn || "";
+        tr.appendChild(tdEn);
+
+        const tdImg = document.createElement("td");
+        if (city.img) {
+          const img = document.createElement("img");
+          img.src = city.img;
+          img.alt = city.imgAlt || city.nameKo || "";
+          img.style.maxWidth = "80px";
+          img.style.maxHeight = "60px";
+          img.style.borderRadius = "4px";
+          img.style.objectFit = "cover";
+          tdImg.appendChild(img);
+        } else {
+          tdImg.textContent = "-";
+        }
+        tr.appendChild(tdImg);
+
+        const tdDesc = document.createElement("td");
+        tdDesc.textContent = (city.description || "").slice(0, 60);
+        if ((city.description || "").length > 60) {
+          tdDesc.textContent += "…";
+        }
+        tr.appendChild(tdDesc);
+
+        const tdAction = document.createElement("td");
+        const btnEdit = document.createElement("button");
+        btnEdit.type = "button";
+        btnEdit.className = "admin-btn tiny";
+        btnEdit.textContent = "수정";
+        btnEdit.addEventListener("click", () => {
+          location.href = "cities-edit.html?id=" + encodeURIComponent(city.id);
+        });
+
+        const btnDel = document.createElement("button");
+        btnDel.type = "button";
+        btnDel.className = "admin-btn tiny danger";
+        btnDel.textContent = "삭제";
+        btnDel.addEventListener("click", () => deleteCity(city.id));
+
+        tdAction.appendChild(btnEdit);
+        tdAction.appendChild(btnDel);
+        tr.appendChild(tdAction);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function deleteCity(id) {
+      if (!confirm("정말 삭제하시겠습니까?")) return;
+      cities = cities.filter(c => c.id !== id);
+      saveCities();
+      renderTable();
+    }
+
+    function showJsonOutput() {
+      const section = document.getElementById("jsonOutputSection");
+      const textarea = document.getElementById("jsonOutput");
+
+      // cities.json은 key 기반 object로 만드는 것도 가능하지만
+      // 일단 배열 형태로 export
+      textarea.value = JSON.stringify(cities, null, 2);
+      section.style.display = "block";
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+
+    function copyJsonToClipboard() {
+      const textarea = document.getElementById("jsonOutput");
+      textarea.select();
+      document.execCommand("copy");
+      alert("JSON이 클립보드에 복사되었습니다.");
+    }
+
+    function downloadJsonFile() {
+      const json = JSON.stringify(cities, null, 2);
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cities.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearAllCities() {
+      if (!confirm("정말 전체 삭제하시겠습니까?")) return;
+      cities = [];
+      saveCities();
+      renderTable();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadCities();
+      renderTable();
+
+      document.getElementById("btnExportJson").addEventListener("click", showJsonOutput);
+      document.getElementById("btnCopyJson").addEventListener("click", copyJsonToClipboard);
+      document.getElementById("btnHideJson").addEventListener("click", () => {
+        document.getElementById("jsonOutputSection").style.display = "none";
+      });
+      document.getElementById("btnDownloadJson").addEventListener("click", downloadJsonFile);
+      document.getElementById("btnClearAll").addEventListener("click", clearAllCities);
+    });
+  </script>
+</body>
+</html>

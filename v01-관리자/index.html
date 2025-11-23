@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>드림투어 | Cruise & Travel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/common.css" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+
+</head>
+<body>
+  
+  <!-- 헤더 -->
+  <div id="site-header"></div>
+
+  <!-- 🔹 풀사이즈 메인 배너 -->
+  <section class="fullwidth-hero">
+    <div class="full-hero-slider">
+      <!-- 슬라이드 1 -->
+      <div class="full-hero-slide active"
+           style="background-image:url('img/banner/main-full-hero.jpg');">
+      </div>
+  
+      <!-- 슬라이드 2 -->
+      <div class="full-hero-slide"
+           style="background-image:url('img/banner/main-full-hero-2.jpg');">
+      </div>
+  
+      <!-- 슬라이드 3 -->
+      <div class="full-hero-slide"
+           style="background-image:url('img/banner/main-full-hero-3.jpg');">
+      </div>
+
+      <!-- 슬라이드 4 -->
+      <div class="full-hero-slide"
+           style="background-image:url('img/banner/main-full-hero-4.jpg');">
+      </div>
+    </div>
+  
+    <!-- 하단 동그라미 -->
+    <div class="full-hero-dots">
+      <button class="full-hero-dot active" data-slide="0"></button>
+      <button class="full-hero-dot" data-slide="1"></button>
+      <button class="full-hero-dot" data-slide="2"></button>
+      <button class="full-hero-dot" data-slide="3"></button>
+    </div>
+  </section>
+
+
+  <!-- 메인 -->
+  <main class="container">
+    
+    <!-- HERO / 배너 -->
+    <section class="hero">
+      <!-- 🔹 왼쪽: 슬라이더 영역 -->
+      <div class="banner-area hero-slider">
+        <!-- 슬라이드 1 -->
+        <a href="">
+          <div class="hero-slide active">
+            <div class="hero-slide-bg"
+              style="background-image:url('img/banner/home-hero-1.jpg');">
+            </div>
+            <div class="banner-caption">
+              <h1>알래스카 빙하 크루즈의 '진짜' 감동</h1>
+              <p>출발 확정 팀 · 인솔자 동반 · 기항지 투어 포함 프리미엄 크루즈 시리즈</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- 슬라이드 2 -->
+        <a href="">
+          <div class="hero-slide">
+            <div class="hero-slide-bg"
+              style="background-image:url('https://images.pexels.com/photos/325193/pexels-photo-325193.jpeg');">
+            </div>
+            <div class="banner-caption">
+              <h1>지중해 &amp; 유럽 크루즈 컬렉션</h1>
+              <p>바르셀로나, 마르세유, 제노바까지 한 번에 둘러보는 인기 지중해 루트</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- 슬라이드 3 -->
+        <a href="">
+          <div class="hero-slide">
+            <div class="hero-slide-bg"
+              style="background-image:url('https://images.pexels.com/photos/545964/pexels-photo-545964.jpeg');">
+            </div>
+            <div class="banner-caption">
+              <h1>미서부 &amp; 알래스카 콤보 여행</h1>
+              <p>LA·라스베이거스·그랜드캐니언 + 알래스카 크루즈까지 한 번에</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- 좌우 화살표 -->
+        <button class="hero-nav-btn hero-prev" type="button">&#10094;</button>
+        <button class="hero-nav-btn hero-next" type="button">&#10095;</button>
+
+        <!-- 하단 점(dot) 인디케이터 -->
+        <div class="hero-dots">
+          <button class="hero-dot active" data-slide="0"></button>
+          <button class="hero-dot" data-slide="1"></button>
+          <button class="hero-dot" data-slide="2"></button>
+        </div>
+      </div>
+
+      <!-- 크루즈 간단 설명 / 버튼 -->
+      <aside class="hero-side">
+        <div>
+          <h2>크루즈, 생각보다 더 쉬운 여행</h2>
+          <p>
+            알래스카부터 지중해, 카리브해까지.<br />
+            드림투어 전담 인솔자와 함께라면 처음이라도 안심하고 떠나실 수 있습니다.
+          </p>
+          <div class="hero-badges">
+            <span class="badge">500일 이상 승선 경험</span>
+            <span class="badge">한인 크루즈 전문 인솔자</span>
+            <span class="badge">미주 유일 크루즈 전문 한인 여행사</span>
+          </div>
+        </div>
+        <div class="hero-buttons">
+          <button class="btn-primary" type="button" onclick="location.href='category.html?cat=cruise'">
+            인기 크루즈 상품 보기 →
+          </button>
+          <button class="btn-secondary" type="button" onclick="location.href='quote.html'">
+            맞춤 견적 문의하기
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 추천 상품 섹션 -->
+    <section>
+      <h2 class="section-title">추천 크루즈 &amp; 패키지</h2>
+      <p class="section-subtitle">
+        드림투어가 자신 있게 추천하는 대표 상품입니다.
+        (실제 상품 내용은 나중에 관리자 페이지에서 등록/수정)
+      </p>
+
+      <div class="card-grid" id="homeRecommendedGrid">
+        <!-- JS에서 data/products.json 기반으로 카드 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 🌍 지역별 여행 찾기 섹션 -->
+    <section class="region-section">
+      <div class="region-card">
+        <!-- 왼쪽: 지도/카피 -->
+        <div class="region-map-side">
+          <div class="region-map-bg"></div>
+          <div class="region-map-caption">
+            <h2>어디로 떠나고 싶으세요?</h2>
+            <p>
+              미국/캐나다, 유럽, 아시아, 중남미까지<br />
+              드림투어가 검증한 대표 코스를 한 번에 찾아보세요.
+            </p>
+            <!-- <div class="region-search-mini">
+              <input type="text" placeholder="여행지를 검색해보세요 (예: 알래스카, 파리)" />
+              <button type="button" class="search-icon-btn">
+                <span class="material-icons">search</span>
+              </button>
+            </div> -->
+          </div>
+        </div>
+
+        <!-- 오른쪽: 지역 선택 버튼 -->
+        <div class="region-list-side">
+          <p class="region-list-title">지역별 상품 바로가기</p>
+          
+
+          <div class="region-list-grid">
+            <button
+              type="button"
+              class="region-btn"
+              onclick="location.href='category.html?cat=northamerica'">
+              🇺🇸 미국 / 캐나다
+              <span class="region-btn-sub">미서부 · 미동부 · 캐나다 대표 일정</span>
+            </button>
+
+            <button
+              type="button"
+              class="region-btn"
+              onclick="location.href='category.html?cat=cruise'">
+              🚢 크루즈
+              <span class="region-btn-sub">알래스카 · 지중해 · 카리브해 · 아시아</span>
+            </button>
+
+            <button
+              type="button"
+              class="region-btn"
+              onclick="location.href='category.html?cat=europe'">
+              🇪🇺 유럽
+              <span class="region-btn-sub">서유럽 · 동유럽 일주 & 도시 여행</span>
+            </button>
+
+            <button
+              type="button"
+              class="region-btn"
+              onclick="location.href='category.html?cat=asia'">
+              🌏 아시아 / 한국
+              <span class="region-btn-sub">한국 · 일본 · 동남아 인기 코스</span>
+            </button>
+
+            <button
+              type="button"
+              class="region-btn"
+              onclick="location.href='category.html?cat=latam'">
+              🌴 중남미 / 휴양지
+              <span class="region-btn-sub">칸쿤 · 코스타리카 등 휴양지</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <!-- 🔹 크루즈 안내 3버튼 섹션 -->
+    <section class="info-buttons-section">
+      <div class="info-buttons-container">
+
+        <div class="info-box" onclick="location.href='company.html?section=notice'">
+          <div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-plane-tilt"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14.5 6.5l3 -2.9a2.05 2.05 0 0 1 2.9 2.9l-2.9 3l2.5 7.5l-2.5 2.55l-3.5 -6.55l-3 3v3l-2 2l-1.5 -4.5l-4.5 -1.5l2 -2h3l3 -3l-6.5 -3.5l2.5 -2.5l7.5 2.5z" /></svg></div>
+          <div class="info-title">여행 기본 안내</div>
+        </div>
+
+        <div class="info-box" onclick="location.href='category.html?cat=cruise'">
+          <div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-map-2"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" /><path d="M9 4v13" /><path d="M15 7v5.5" /><path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879z" /><path d="M19 18v.01" /></svg></div>
+          <div class="info-title">여행 상품 보기</div>
+        </div>
+
+        <div class="info-box" onclick="location.href='company.html?section=cruise101'">
+          <div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-ship"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1" /><path d="M4 18l-1 -5h18l-2 4" /><path d="M5 13v-6h8l4 6" /><path d="M7 7v-4h-1" /></svg></div>
+          <div class="info-title">크루즈 여행 101</div>
+        </div>
+
+      </div>
+    </section>
+
+
+<!-- ===== 홈: 고객 후기 섹션 ===== -->
+<section class="review-section">
+  <div class="review-header">
+    <div>
+      <h2 class="section-title">고객 후기</h2>
+      <p class="section-subtitle">
+        드림투어와 함께한 실제 여행 경험을 확인해보세요.
+      </p>
+    </div>
+    <div>
+      <a href="company.html?section=review" class="btn-secondary btn-more-review">
+        더 많은 후기 보기
+      </a>
+    </div>
+  </div>
+
+  <!-- 여기 안에 JS가 카드를 넣어줄 거야 -->
+  <div id="homeReviewGrid" class="review-grid"></div>
+</section>
+
+
+
+
+
+
+    <section class="wide-banner">
+      <img
+        src="img/banner/home-wide-1.png"
+        alt="드림투어 메인 프로모션 배너"
+        class="wide-banner-img"
+      />
+    </section>
+
+  <!-- 맨 위로 이동 버튼 -->
+  <button type="button" class="scroll-top-btn" id="scrollTopBtn">
+    ▲
+  </button>
+  </main>
+
+  <!-- 푸터 -->
+  <div id="site-footer"></div>
+
+  <script>
+
+    // ✅ 홈: 후기 섹션 JSON에서 불러오기
+  async function initHomeReviews() {
+    const grid = document.getElementById("homeReviewGrid");
+    if (!grid) return;
+
+    try {
+      const resp = await fetch("data/reviews.json");
+      const reviews = await resp.json();
+
+      // 홈에는 상위 3개만 보여주기 (원하면 갯수 조정 가능)
+      const topReviews = reviews.slice(0, 3);
+
+      const html = topReviews.map(r => `
+  <article class="review-card" onclick="location.href='company.html?section=review'">
+    <div class="review-thumb"
+        style="background-image:url('${r.thumbnailUrl || ""}');"></div>
+
+    <div class="review-body">
+      <div class="review-title">
+        ${r.title || ""}
+      </div>
+
+      <div class="review-meta">
+        <span>${r.author || ""}</span>
+        <span>${renderStars(r.rating || 5)}</span>
+      </div>
+
+      <div class="review-snippet">
+        ${r.snippet || ""}
+      </div>
+    </div>
+  </article>
+`).join("");
+
+      grid.innerHTML = html;
+    } catch (err) {
+      console.error("홈 후기 로드 에러:", err);
+      grid.innerHTML = `<p style="font-size:13px;color:#777;">후기를 불러오는 중 문제가 발생했습니다.</p>`;
+    }
+  }
+
+// ✅ 카테고리/섭카테고리로 헤더 메뉴 만들기
+async function initHeaderNav() {
+  const nav = document.getElementById("mainNav");
+  if (!nav) return;
+
+  try {
+    const resp = await fetch("data/categories.json");
+    const categories = await resp.json();
+
+    // 비우고 다시 채우기
+    nav.innerHTML = "";
+
+    // categories.json: { "cruise": {...}, "northamerica": {...}, ... }
+    Object.values(categories).forEach(cat => {
+      const hasSub = Array.isArray(cat.subcategories) && cat.subcategories.length > 0;
+
+      const li = document.createElement("li");
+      li.className = "nav-item" + (hasSub ? " has-sub" : "");
+
+      // 상위 카테고리 링크
+      const a = document.createElement("a");
+      a.href = `category.html?cat=${encodeURIComponent(cat.slug)}`;
+      a.textContent = cat.name || "";
+      a.className = "nav-link";
+      li.appendChild(a);
+
+      // 서브 카테고리 (드롭다운)
+      if (hasSub) {
+        const subUl = document.createElement("ul");
+        subUl.className = "nav-sub";
+
+        cat.subcategories.forEach(sub => {
+          const subLi = document.createElement("li");
+          const subA = document.createElement("a");
+          subA.textContent = sub.name || "";
+          // 예: category.html?cat=cruise&sub=cruise-alaska
+          subA.href = `category.html?cat=${encodeURIComponent(cat.slug)}&sub=${encodeURIComponent(sub.id)}`;
+          subLi.appendChild(subA);
+          subUl.appendChild(subLi);
+        });
+
+        li.appendChild(subUl);
+      }
+
+      nav.appendChild(li);
+    });
+
+    // ✅ 여기서부터는 "정적인" 메뉴 2개 추가 (맨 끝에)
+    const quoteLi = document.createElement("li");
+    quoteLi.className = "nav-item nav-item-quote";
+    quoteLi.innerHTML = `<a href="quote.html" class="nav-link">견적문의</a>`;
+    nav.appendChild(quoteLi);
+
+
+  } catch (err) {
+    console.error("카테고리 내비게이션 로드 에러:", err);
+  }
+}
+
+    async function loadPartials() {
+      try {
+        const [headerResp, footerResp] = await Promise.all([
+          fetch("partials/header.html"),
+          fetch("partials/footer.html"),
+        ]);
+  
+        const headerHtml = await headerResp.text();
+        const footerHtml = await footerResp.text();
+  
+        document.getElementById("site-header").innerHTML = headerHtml;
+        document.getElementById("site-footer").innerHTML = footerHtml;
+
+         // ✅ 헤더 HTML이 DOM에 들어간 후에 메뉴 생성
+        initHeaderNav();
+  
+        const yearEl = document.getElementById("year");
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+  
+        const toggleBtn = document.querySelector(".menu-toggle");
+        const navList = document.getElementById("mainNav");
+        if (toggleBtn && navList) {
+          toggleBtn.addEventListener("click", () => {
+            navList.classList.toggle("open");
+          });
+        }
+  
+        window.addEventListener("scroll", function () {
+          const header = document.querySelector("header");
+          const subHeader = document.querySelector(".sub-header-bar");
+  
+          if (header) {
+            if (window.scrollY > 20) header.classList.add("scrolled");
+            else header.classList.remove("scrolled");
+          }
+  
+          if (subHeader) {
+            if (window.scrollY > 50) subHeader.classList.add("hide");
+            else subHeader.classList.remove("hide");
+          }
+        });
+  
+      } catch (err) {
+        console.error("헤더/푸터 로드 에러:", err);
+      }
+    }
+
+// ✅ 인기 검색어 순환
+function initTrendingKeywords() {
+  const btn = document.querySelector(".search-trending-word");
+  if (!btn) return;
+
+  // 여기 단어 리스트 마음대로 바꾸면 됨
+  const keywords = [
+    "알래스카 크루즈",
+    "지중해 크루즈",
+    "멕시코 크루즈",
+    "서부 캐나다 록키",
+    "유럽 패키지"
+  ];
+
+  let index = 0;
+
+  // 최초 표시
+  btn.textContent = keywords[index];
+  btn.classList.add("show");
+
+  // 클릭하면 검색창에 넣어주기
+  btn.addEventListener("click", () => {
+    const input = document.querySelector(".header-search-input");
+    if (input) {
+      input.value = btn.textContent || "";
+      input.focus();
+    }
+  });
+
+  // 3초마다 다음 키워드로 변경
+  setInterval(() => {
+    btn.classList.remove("show");
+    setTimeout(() => {
+      index = (index + 1) % keywords.length;
+      btn.textContent = keywords[index];
+      btn.classList.add("show");
+    }, 200); // 사라지는 애니메이션 시간과 맞춤
+  }, 3000);
+}
+
+function initFullHeroSlider() {
+  const slides = document.querySelectorAll(".full-hero-slide");
+  const dots = document.querySelectorAll(".full-hero-dot");
+  if (!slides.length) return;
+
+  let current = 0;
+  let timer = null;
+  const INTERVAL = 5000; // 5초마다 자동 전환
+
+  function showSlide(index) {
+    slides[current].classList.remove("active");
+    dots[current].classList.remove("active");
+
+    current = (index + slides.length) % slides.length;
+
+    slides[current].classList.add("active");
+    dots[current].classList.add("active");
+  }
+
+  function nextSlide() {
+    showSlide(current + 1);
+  }
+
+  function startAuto() {
+    stopAuto();
+    timer = setInterval(nextSlide, INTERVAL);
+  }
+
+  function stopAuto() {
+    if (timer) clearInterval(timer);
+  }
+
+  // 동그라미 클릭으로 이동
+  dots.forEach((dot, idx) => {
+    dot.addEventListener("click", () => {
+      showSlide(idx);
+      startAuto(); // 클릭 후에도 자동 슬라이드 계속
+    });
+  });
+
+  // 마우스 올리면 멈추고, 떼면 다시 재생
+  const wrap = document.querySelector(".fullwidth-hero");
+  if (wrap) {
+    wrap.addEventListener("mouseenter", stopAuto);
+    wrap.addEventListener("mouseleave", startAuto);
+  }
+
+  startAuto();
+}
+
+    async function applySiteConfig() {
+      try {
+        const resp = await fetch("data/site-config.json");
+        const config = await resp.json();
+
+        // 헤더 로고 변경
+        const logoImg = document.querySelector(".site-logo img");
+        if (logoImg && config.header && config.header.logoUrl) {
+          logoImg.src = config.header.logoUrl;
+          if (config.header.logoAlt) {
+            logoImg.alt = config.header.logoAlt;
+          }
+        }
+
+      } catch (err) {
+        console.error("사이트 설정 로드 에러:", err);
+      }
+    }
+
+    // 🔹 HERO 슬라이더 초기화 (기존 유지)
+    function initHeroSlider() {
+      const slides = document.querySelectorAll(".hero-slide");
+      const dots = document.querySelectorAll(".hero-dot");
+      const prevBtn = document.querySelector(".hero-prev");
+      const nextBtn = document.querySelector(".hero-next");
+
+      if (!slides.length) return;
+
+      let current = 0;
+      let timer = null;
+      const INTERVAL = 5000;
+
+      function showSlide(index) {
+        slides[current].classList.remove("active");
+        dots[current].classList.remove("active");
+
+        current = (index + slides.length) % slides.length;
+
+        slides[current].classList.add("active");
+        dots[current].classList.add("active");
+      }
+
+      function nextSlide() {
+        showSlide(current + 1);
+      }
+
+      function prevSlide() {
+        showSlide(current - 1);
+      }
+
+      function startAuto() {
+        stopAuto();
+        timer = setInterval(nextSlide, INTERVAL);
+      }
+
+      function stopAuto() {
+        if (timer) clearInterval(timer);
+      }
+
+      if (nextBtn) nextBtn.addEventListener("click", () => {
+        nextSlide();
+        startAuto();
+      });
+
+      if (prevBtn) prevBtn.addEventListener("click", () => {
+        prevSlide();
+        startAuto();
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener("click", () => {
+          showSlide(idx);
+          startAuto();
+        });
+      });
+
+      const slider = document.querySelector(".hero-slider");
+      if (slider) {
+        slider.addEventListener("mouseenter", stopAuto);
+        slider.addEventListener("mouseleave", startAuto);
+      }
+
+      startAuto();
+    }
+
+    // 🔹 추천 상품: products.json에서 4개 정도 읽어와서 카드 렌더링
+    async function initRecommendedProducts() {
+      const grid = document.getElementById("homeRecommendedGrid");
+      if (!grid) return;
+
+      try {
+        const resp = await fetch("data/products.json");
+        const products = await resp.json();
+
+        const featured = products
+          .filter(p => p.status === "active")
+          .slice(0, 4);
+
+        const cardsHtml = featured.map(p => `
+          <article class="product-card"
+            onclick="location.href='product-detail.html?id=${encodeURIComponent(p.id)}'">
+            <div class="product-thumb"
+              style="background-image:url('${p.thumbnailUrl || ""}');">
+            </div>
+            <div class="product-body">
+              <div class="product-title">
+                ${p.title || ""}
+              </div>
+              <div class="product-category">
+                ${p.label || ""}
+              </div>
+              <div class="product-desc">
+                ${p.shortDescription || ""}
+              </div>
+              <div class="product-meta">
+                ${(p.meta || "")}
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        grid.innerHTML = cardsHtml;
+
+      } catch (err) {
+        console.error("추천 상품 로드 에러:", err);
+      }
+    }
+
+    async function initHotKeywords() {
+  const btn = document.querySelector(".hot-item");
+  if (!btn) return;
+
+  let hotList = [];
+  try {
+    const resp = await fetch("data/hot-keywords.json");
+    const json = await resp.json();
+    hotList = (json || []).filter(k => k.enabled !== false);
+  } catch (e) {
+    console.error("hot keywords load error", e);
+    return;
+  }
+
+  if (!hotList.length) return;
+
+  let index = 0;
+
+  function applyKeyword() {
+    const item = hotList[index];
+    btn.textContent = item.text;
+    btn.dataset.url = item.url;
+  }
+
+  applyKeyword();
+  btn.classList.add("show");
+
+  btn.addEventListener("click", () => {
+    if (btn.dataset.url) location.href = btn.dataset.url;
+  });
+
+  setInterval(() => {
+    btn.classList.remove("show");
+    setTimeout(() => {
+      index = (index + 1) % hotList.length;
+      applyKeyword();
+      btn.classList.add("show");
+    }, 200);
+  }, 3000);
+}
+    async function initHomeHeroFromConfig() {
+  const slider = document.querySelector(".hero-slider");
+  const dotsWrap = document.querySelector(".hero-dots");
+  if (!slider || !dotsWrap) return;
+
+  try {
+    const resp = await fetch("data/site-config.json");
+    const config = await resp.json();
+    const heroData = config.homeHero || [];
+
+    // 기존 슬라이드/점 비우기
+    slider.querySelectorAll(".hero-slide").forEach(el => el.remove());
+    dotsWrap.innerHTML = "";
+
+    heroData.forEach((item, idx) => {
+      const isActive = idx === 0 ? "active" : "";
+
+      const slideLink = document.createElement("a");
+      slideLink.href = item.linkUrl || "#";
+
+      slideLink.innerHTML = `
+        <div class="hero-slide ${isActive}">
+          <div class="hero-slide-bg"
+            style="background-image:url('${item.imageUrl || ""}');">
+          </div>
+          <div class="banner-caption">
+            <h1>${item.title || ""}</h1>
+            <p>${item.subtitle || ""}</p>
+          </div>
+        </div>
+      `;
+      slider.insertBefore(slideLink, slider.querySelector(".hero-prev"));
+
+      const dot = document.createElement("button");
+      dot.className = "hero-dot" + (isActive ? " active" : "");
+      dot.dataset.slide = idx;
+      dotsWrap.appendChild(dot);
+    });
+
+    // 기존 initHeroSlider() 그대로 사용 (클래스 구조는 같으니까)
+    initHeroSlider();
+
+  } catch (err) {
+    console.error("홈 배너 설정 로드 에러:", err);
+  }
+}
+    // 초기화
+
+        // ✅ 맨 위로 이동 버튼
+        function setupScrollTopButton() {
+      const btn = document.getElementById("scrollTopBtn");
+      if (!btn) return;
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+          btn.classList.add("show");
+        } else {
+          btn.classList.remove("show");
+        }
+      });
+
+      btn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+    }
+
+    // 별점 HTML 생성 함수
+function renderStars(rating) {
+  const filled = "★".repeat(rating);
+  const empty = "☆".repeat(5 - rating);
+  return `<span class="review-stars">${filled}${empty}</span>`;
+}
+
+    // ✅ 초기 실행
+    document.addEventListener("DOMContentLoaded", () => {
+      loadPartials().then(() => {
+        applySiteConfig();
+        initTrendingKeywords();   // ⬅ 헤더가 로드된 후 실행
+        initHotKeywords();
+      });
+      initRecommendedProducts();
+      setupScrollTopButton();
+      initHeroSlider();
+      initFullHeroSlider();  // ⬅ 새로 만든 풀사이즈 메인 배너 슬라이더
+      initHomeReviews();
+    });
+
+
+  </script>
+  
+</body>
+</html>

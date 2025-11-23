@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>여행 상품 | 드림투어</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/common.css" />
+</head>
+<body>
+  <!-- 헤더 -->
+  <div id="site-header"></div>
+
+  <!-- 메인 -->
+  <main class="container">
+
+    <div class="breadcrumbs">
+      <a href="index.html">홈</a> > <span id="breadcrumbCurrent">여행 상품</span>
+    </div>
+
+    <div class="category-layout">
+
+      <!-- 왼쪽: 소카테고리 리스트 -->
+      <aside class="category-sidebar">
+        <div class="category-sidebar-box">
+          <div class="category-sidebar-title" id="sidebarTitle">카테고리</div>
+          <ul class="category-sub-list" id="subCategoryList">
+            <!-- JS에서 동적으로 생성 -->
+          </ul>
+
+          
+        </div>
+        
+        
+      </aside>
+
+      
+
+      
+      
+
+      <!-- 오른쪽: 상품 목록 영역 -->
+      <section class="category-main">
+
+
+        <div class="category-main-header">
+          <div>
+            <h1 class="category-main-title" id="mainTitle">여행 상품</h1>
+            <p class="category-main-subtitle" id="mainSubtitle">
+              드림투어의 여행 상품을 한 눈에 보실 수 있습니다.
+            </p>
+          </div>
+          <div class="category-total">
+            총 <span id="productCount">0</span>개 상품
+          </div>
+        </div>
+
+        <!-- 상단 소카테고리 탭 -->
+        <div class="category-tabs" id="categoryTabs">
+          <!-- JS에서 동적으로 생성 -->
+        </div>
+
+        <!-- 상품 카드 리스트 -->
+        <div class="card-grid category-grid" id="categoryGrid">
+          <!-- JS에서 상품 카드 렌더링 -->
+        </div>
+        
+
+
+      </section>
+    </div>
+    
+  </main>
+
+  <!-- 푸터 -->
+  <div id="site-footer"></div>
+
+  <script>
+
+// ✅ 카테고리/섭카테고리로 헤더 메뉴 만들기
+async function initHeaderNav() {
+  const nav = document.getElementById("mainNav");
+  if (!nav) return;
+
+  try {
+    const resp = await fetch("data/categories.json");
+    const categories = await resp.json();
+
+    // 비우고 다시 채우기
+    nav.innerHTML = "";
+
+    // categories.json: { "cruise": {...}, "northamerica": {...}, ... }
+    Object.values(categories).forEach(cat => {
+      const hasSub = Array.isArray(cat.subcategories) && cat.subcategories.length > 0;
+
+      const li = document.createElement("li");
+      li.className = "nav-item" + (hasSub ? " has-sub" : "");
+
+      // 상위 카테고리 링크
+      const a = document.createElement("a");
+      a.href = `category.html?cat=${encodeURIComponent(cat.slug)}`;
+      a.textContent = cat.name || "";
+      a.className = "nav-link";
+      li.appendChild(a);
+
+      // 서브 카테고리 (드롭다운)
+      if (hasSub) {
+        const subUl = document.createElement("ul");
+        subUl.className = "nav-sub";
+
+        cat.subcategories.forEach(sub => {
+          const subLi = document.createElement("li");
+          const subA = document.createElement("a");
+          subA.textContent = sub.name || "";
+          // 예: category.html?cat=cruise&sub=cruise-alaska
+          subA.href = `category.html?cat=${encodeURIComponent(cat.slug)}&sub=${encodeURIComponent(sub.id)}`;
+          subLi.appendChild(subA);
+          subUl.appendChild(subLi);
+        });
+
+        li.appendChild(subUl);
+      }
+
+      nav.appendChild(li);
+    });
+
+    // ✅ 여기서부터는 "정적인" 메뉴 2개 추가 (맨 끝에)
+    const quoteLi = document.createElement("li");
+    quoteLi.className = "nav-item";
+    quoteLi.innerHTML = `<a href="quote.html" class="nav-link">견적문의</a>`;
+    nav.appendChild(quoteLi);
+
+
+  } catch (err) {
+    console.error("카테고리 내비게이션 로드 에러:", err);
+  }
+}
+
+
+    async function loadPartials() {
+      try {
+        const [headerResp, footerResp] = await Promise.all([
+          fetch("partials/header.html"),
+          fetch("partials/footer.html"),
+        ]);
+  
+        const headerHtml = await headerResp.text();
+        const footerHtml = await footerResp.text();
+  
+        document.getElementById("site-header").innerHTML = headerHtml;
+        document.getElementById("site-footer").innerHTML = footerHtml;
+
+         // ✅ 헤더 HTML이 DOM에 들어간 후에 메뉴 생성
+        initHeaderNav();
+
+        const yearEl = document.getElementById("year");
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+
+        const toggleBtn = document.querySelector(".menu-toggle");
+        const navList = document.getElementById("mainNav");
+        if (toggleBtn && navList) {
+          toggleBtn.addEventListener("click", () => {
+            navList.classList.toggle("open");
+          });
+        }
+
+        window.addEventListener("scroll", function () {
+          const header = document.querySelector("header");
+          const subHeader = document.querySelector(".sub-header-bar");
+
+          if (!header) return;
+
+          if (window.scrollY > 20) {
+            header.classList.add("scrolled");
+          } else {
+            header.classList.remove("scrolled");
+          }
+
+          if (subHeader) {
+            if (window.scrollY > 50) {
+              subHeader.classList.add("hide");
+            } else {
+              subHeader.classList.remove("hide");
+            }
+          }
+        });
+      } catch (err) {
+        console.error("헤더/푸터 로드 에러:", err);
+      }
+    }
+
+    // ====== 카테고리 페이지 초기화 ======
+
+    function getMainCategorySlug() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = (params.get("cat") || "").toLowerCase() || "cruise";
+      return slug;
+    }
+
+    function updateUrlWithSubcategory(mainSlug, subId) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("cat", mainSlug);
+      if (subId && subId !== "all") {
+        url.searchParams.set("sub", subId);
+      } else {
+        url.searchParams.delete("sub");
+      }
+      window.history.replaceState(null, "", url.toString());
+    }
+
+    function getInitialSubcategoryFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("sub") || "all";
+    }
+
+    function renderSubcategoryUI(category, currentSubId) {
+      const subListEl = document.getElementById("subCategoryList");
+      const tabsEl = document.getElementById("categoryTabs");
+      if (!subListEl || !tabsEl || !category) return;
+
+      const subcats = category.subcategories || [];
+
+      let leftHtml = `
+        <li class="sub-item ${currentSubId === "all" ? "active" : ""}" data-sub-id="all">
+          전체 보기
+        </li>
+      `;
+      subcats.forEach(sub => {
+        const active = currentSubId === sub.id ? "active" : "";
+        leftHtml += `
+          <li class="sub-item ${active}" data-sub-id="${sub.id}">
+            ${sub.name}
+          </li>
+        `;
+      });
+      subListEl.innerHTML = leftHtml;
+
+      let tabsHtml = `
+        <button class="category-tab ${currentSubId === "all" ? "active" : ""}" data-sub-id="all">
+          전체
+        </button>
+      `;
+      subcats.forEach(sub => {
+        const active = currentSubId === sub.id ? "active" : "";
+        tabsHtml += `
+          <button class="category-tab ${active}" data-sub-id="${sub.id}">
+            ${sub.name}
+          </button>
+        `;
+      });
+      tabsEl.innerHTML = tabsHtml;
+    }
+
+    function applyCategoryTexts(category) {
+      if (!category) return;
+
+      const mainTitleEl = document.getElementById("mainTitle");
+      const subtitleEl = document.getElementById("mainSubtitle");
+      const sidebarTitleEl = document.getElementById("sidebarTitle");
+      const breadcrumbEl = document.getElementById("breadcrumbCurrent");
+
+      const pageTitle = category.pageTitle || (category.name + " 상품 | 드림투어");
+      document.title = pageTitle;
+
+      if (mainTitleEl) mainTitleEl.textContent = category.name + " 상품";
+      if (subtitleEl) subtitleEl.textContent = category.description || "";
+      if (sidebarTitleEl) sidebarTitleEl.textContent = category.name;
+      if (breadcrumbEl) breadcrumbEl.textContent = category.name + " 상품";
+    }
+
+    // 🔹 멀티 카테고리 구조용 매칭 함수
+    function productMatchesCategory(product, mainCategorySlug, subId) {
+      if (!product || !Array.isArray(product.categories)) return false;
+
+      return product.categories.some(cat => {
+        if (cat.categorySlug !== mainCategorySlug) return false;
+        if (!subId || subId === "all") return true;
+        return cat.subcategoryId === subId;
+      });
+    }
+
+    function renderProducts(products, mainCategorySlug, currentSubId) {
+      const gridEl = document.getElementById("categoryGrid");
+      const countEl = document.getElementById("productCount");
+      if (!gridEl) return;
+
+      let filtered = products.filter(p =>
+        productMatchesCategory(p, mainCategorySlug, currentSubId)
+      );
+
+      const cardsHtml = filtered.map(p => `
+        <article class="product-card"
+                 data-id="${p.id}"
+                 onclick="location.href='product-detail.html?id=${encodeURIComponent(p.id)}'">
+          <div class="product-thumb"
+               style="background-image:url('${p.thumbnailUrl || ""}');">
+          </div>
+          <div class="product-body">
+            <div class="product-title">
+              ${p.title || ""}
+            </div>
+            <div class="product-category">
+              ${p.label || ""}
+            </div>
+            <div class="product-desc">
+              ${p.shortDescription || ""}
+            </div>
+            <div class="product-meta">
+              ${(p.meta || "")}
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      gridEl.innerHTML = cardsHtml;
+      if (countEl) countEl.textContent = filtered.length;
+    }
+
+    async function initCategoryPage() {
+      const mainSlug = getMainCategorySlug();
+      const initialSubFromUrl = getInitialSubcategoryFromUrl() || "all";
+
+      try {
+        const catResp = await fetch("data/categories.json");
+        const categoriesData = await catResp.json();
+        const category = categoriesData[mainSlug];
+
+        if (!category) {
+          console.error("해당 카테고리 정보를 찾을 수 없습니다:", mainSlug);
+          return;
+        }
+
+        const prodResp = await fetch("data/products.json");
+        const allProducts = await prodResp.json();
+
+        applyCategoryTexts(category);
+
+        let currentSubId = initialSubFromUrl;
+        const validSubIds = (category.subcategories || []).map(s => s.id);
+        if (currentSubId !== "all" && !validSubIds.includes(currentSubId)) {
+          currentSubId = "all";
+        }
+
+        renderSubcategoryUI(category, currentSubId);
+        renderProducts(allProducts, mainSlug, currentSubId);
+
+        const subListEl = document.getElementById("subCategoryList");
+        const tabsEl = document.getElementById("categoryTabs");
+
+        function handleSubChange(newSubId) {
+          currentSubId = newSubId;
+
+          if (subListEl) {
+            subListEl.querySelectorAll(".sub-item").forEach(li => {
+              li.classList.toggle("active", li.dataset.subId === newSubId);
+            });
+          }
+          if (tabsEl) {
+            tabsEl.querySelectorAll(".category-tab").forEach(btn => {
+              btn.classList.toggle("active", btn.dataset.subId === newSubId);
+            });
+          }
+
+          renderProducts(allProducts, mainSlug, currentSubId);
+          updateUrlWithSubcategory(mainSlug, currentSubId);
+        }
+
+        if (subListEl) {
+          subListEl.addEventListener("click", (e) => {
+            const li = e.target.closest(".sub-item");
+            if (!li) return;
+            const subId = li.dataset.subId || "all";
+            handleSubChange(subId);
+          });
+        }
+
+        if (tabsEl) {
+          tabsEl.addEventListener("click", (e) => {
+            const btn = e.target.closest(".category-tab");
+            if (!btn) return;
+            const subId = btn.dataset.subId || "all";
+            handleSubChange(subId);
+          });
+        }
+
+      } catch (err) {
+        console.error("카테고리 페이지 초기화 에러:", err);
+      }
+    }
+
+
+    function initHotKeywords() {
+  const btn = document.querySelector(".hot-item");
+  if (!btn) return;
+
+  const hotList = [
+    { text: "알래스카 크루즈 특가 🔥", url: "product-detail.html?id=alaska" },
+    { text: "지중해 크루즈 베스트 👍", url: "product-detail.html?id=med" },
+    { text: "서부 캐나다 록키 추천 🏔️", url: "product-detail.html?id=rocky" },
+    { text: "유럽+지중해 패키지 ⚓", url: "product-detail.html?id=europe" }
+  ];
+
+  let index = 0;
+
+  // 최초 표시
+  btn.textContent = hotList[index].text;
+  btn.dataset.url = hotList[index].url;
+  btn.classList.add("show");
+
+  // 클릭 시 이동
+  btn.addEventListener("click", () => {
+    if (btn.dataset.url) location.href = btn.dataset.url;
+  });
+
+  // 순환
+  setInterval(() => {
+    btn.classList.remove("show");
+
+    setTimeout(() => {
+      index = (index + 1) % hotList.length;
+      btn.textContent = hotList[index].text;
+      btn.dataset.url = hotList[index].url;
+      btn.classList.add("show");
+    }, 200);
+  }, 3000);
+}
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+      loadPartials().then(() => {
+        initCategoryPage();
+        initHotKeywords();
+
+      });
+
+      
+    });
+
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>인기검색어 관리 | 드림투어 Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="admin.css" />
+
+  <!-- 드래그 정렬용 라이브러리 -->
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+</head>
+<body>
+  <!-- 상단 헤더 -->
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-logo">Dream Tour Admin</div>
+      <nav class="admin-nav">
+        <a href="index.html">대시보드</a>
+        <a href="inquiries.html">문의관리</a>
+        <a href="products.html">상품</a>
+        <a href="product-itinerary.html">일정표</a>
+        <a href="cities.html">도시</a>
+        <a href="categories.html">카테고리</a>
+        <a href="hot-keywords.html" class="active">인기검색어</a>
+        <a href="company.html">회사소개</a>
+        <a href="notices.html">공지</a>
+        <a href="reviews.html">후기</a>
+        <a href="cruise101.html">크루즈101</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-container">
+      <h1 class="admin-page-title">인기검색어 관리</h1>
+
+      <!-- 설명 + 상단 버튼 -->
+      <section class="admin-section">
+        <div class="admin-box">
+          <div class="admin-box-title-row">
+            <div>
+              <h2 class="admin-box-title">인기검색어 목록</h2>
+              <p class="admin-text-sm">
+                손님 페이지 검색창 옆에 돌아가는 <strong>HOT 검색어</strong> 리스트입니다.
+              </p>
+              <p class="admin-text-sm" style="color:#6b7280;">
+                ☰ 아이콘을 끌어서 순서를 변경할 수 있어요. (드래그 후 자동 저장)
+              </p>
+            </div>
+            <div class="admin-box-actions">
+              <button type="button" class="admin-btn primary"
+                      onclick="location.href='hot-keywords-edit.html'">
+                + 새 인기검색어
+              </button>
+              <button type="button" class="admin-btn ghost" id="btnExportJson">JSON 내보내기</button>
+              <button type="button" class="admin-btn ghost" id="btnClearAll">전체 삭제</button>
+            </div>
+          </div>
+
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th style="width: 50px;">이동</th>
+                <th style="width: 60px;">순서</th>
+                <th>텍스트</th>
+                <th>URL</th>
+                <th style="width: 80px;">사용</th>
+                <th style="width: 140px;">액션</th>
+              </tr>
+            </thead>
+            <tbody id="hotKeywordTableBody">
+              <!-- JS로 렌더링 -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- JSON 출력 영역 -->
+      <section class="admin-section" id="jsonOutputSection" style="display:none;">
+        <div class="admin-box">
+          <h2 class="admin-box-title">생성된 hot-keywords.json</h2>
+          <textarea id="jsonOutput" class="admin-textarea" rows="10" readonly></textarea>
+          <div class="admin-form-actions" style="margin-top: 8px;">
+            <button type="button" class="admin-btn primary" id="btnCopyJson">JSON 복사</button>
+            <button type="button" class="admin-btn" id="btnHideJson">닫기</button>
+            <button type="button" class="admin-btn ghost" id="btnDownloadJson">파일 다운로드</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const LS_KEY = "admin_hot_keywords";
+    /** @type {{id:number,text:string,url:string,enabled:boolean,order?:number}[]} */
+    let hotKeywords = [];
+    let sortableInstance = null;
+
+    function loadFromLocalStorage() {
+      const raw = localStorage.getItem(LS_KEY);
+      if (!raw) {
+        hotKeywords = [
+          { id: 1, text: "알래스카 크루즈 특가 🔥", url: "product-detail.html?slug=2026-alaska-7n8d", enabled: true, order: 1 },
+          { id: 2, text: "지중해 크루즈 베스트 👍", url: "product-detail.html?slug=2026-med-10n", enabled: true, order: 2 },
+          { id: 3, text: "서부 캐나다 록키 추천 🏔️", url: "product-detail.html?slug=rocky-4d3n", enabled: true, order: 3 }
+        ];
+        return;
+      }
+      try {
+        hotKeywords = JSON.parse(raw);
+        if (!Array.isArray(hotKeywords)) hotKeywords = [];
+      } catch {
+        hotKeywords = [];
+      }
+    }
+
+    function saveToLocalStorage() {
+      localStorage.setItem(LS_KEY, JSON.stringify(hotKeywords));
+    }
+
+    function sortByOrder(arr) {
+      return arr.slice().sort((a, b) => {
+        const oa = a.order || 9999;
+        const ob = b.order || 9999;
+        if (oa === ob) return (a.id || 0) - (b.id || 0);
+        return oa - ob;
+      });
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("hotKeywordTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      if (!hotKeywords.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        tr.className = "empty-row";
+        td.colSpan = 6;
+        td.style.textAlign = "center";
+        td.textContent = "등록된 도시가 없습니다. 우측 상단의 '새 도시' 버튼으로 추가해 주세요.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      const sorted = sortByOrder(hotKeywords);
+
+      sorted.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        tr.dataset.id = item.id; // 드래그 후 순서 업데이트용
+
+        // 이동 핸들 컬럼
+        const tdMove = document.createElement("td");
+        tdMove.className = "drag-handle";
+        tdMove.style.cursor = "grab";
+        tdMove.textContent = "☰";
+        tr.appendChild(tdMove);
+
+        // 순서
+        const tdOrder = document.createElement("td");
+        tdOrder.className = "order-col";
+        tdOrder.textContent = item.order ?? (idx + 1);
+        tr.appendChild(tdOrder);
+
+        // 텍스트
+        const tdText = document.createElement("td");
+        tdText.textContent = item.text || "";
+        tr.appendChild(tdText);
+
+        // URL
+        const tdUrl = document.createElement("td");
+        tdUrl.textContent = item.url || "";
+        tr.appendChild(tdUrl);
+
+        // 사용여부
+        const tdEnabled = document.createElement("td");
+        const chk = document.createElement("input");
+        chk.type = "checkbox";
+        chk.checked = !!item.enabled;
+        chk.addEventListener("change", () => {
+          item.enabled = chk.checked;
+          saveToLocalStorage();
+        });
+        tdEnabled.appendChild(chk);
+        tr.appendChild(tdEnabled);
+
+        // 액션 버튼
+        const tdAction = document.createElement("td");
+
+        const btnEdit = document.createElement("button");
+        btnEdit.type = "button";
+        btnEdit.textContent = "수정";
+        btnEdit.className = "admin-btn tiny";
+        btnEdit.addEventListener("click", () => {
+          location.href = "hot-keywords-edit.html?id=" + encodeURIComponent(item.id);
+        });
+
+        const btnDel = document.createElement("button");
+        btnDel.type = "button";
+        btnDel.textContent = "삭제";
+        btnDel.className = "admin-btn tiny danger";
+        btnDel.addEventListener("click", () => deleteKeyword(item.id));
+
+        tdAction.appendChild(btnEdit);
+        tdAction.appendChild(btnDel);
+        tr.appendChild(tdAction);
+
+        tbody.appendChild(tr);
+      });
+
+      // 테이블 다시 그릴 때마다 드래그 재초기화
+      initDragSort();
+    }
+
+    function updateOrderFromDOM() {
+      const rows = document.querySelectorAll("#hotKeywordTableBody tr");
+      rows.forEach((tr, index) => {
+        const id = Number(tr.dataset.id);
+        const item = hotKeywords.find(k => k.id === id);
+        if (item) {
+          item.order = index + 1;
+        }
+        const orderCell = tr.querySelector(".order-col");
+        if (orderCell) {
+          orderCell.textContent = index + 1;
+        }
+      });
+      saveToLocalStorage();
+    }
+
+    function initDragSort() {
+      const tbody = document.getElementById("hotKeywordTableBody");
+      if (!tbody) return;
+
+      // 이미 Sortable가 있으면 먼저 제거
+      if (sortableInstance) {
+        sortableInstance.destroy();
+        sortableInstance = null;
+      }
+
+      sortableInstance = new Sortable(tbody, {
+        animation: 150,
+        handle: ".drag-handle",
+        ghostClass: "sortable-ghost",
+        chosenClass: "sortable-chosen",
+        onEnd: function () {
+          updateOrderFromDOM();
+        }
+      });
+    }
+
+    function deleteKeyword(id) {
+      if (!confirm("정말 삭제하시겠습니까?")) return;
+      hotKeywords = hotKeywords.filter(k => k.id !== id);
+      saveToLocalStorage();
+      renderTable();
+    }
+
+    function showJsonOutput() {
+      const section = document.getElementById("jsonOutputSection");
+      const textarea = document.getElementById("jsonOutput");
+      const sorted = sortByOrder(hotKeywords);
+      textarea.value = JSON.stringify(sorted, null, 2);
+      section.style.display = "block";
+      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    }
+
+    function copyJsonToClipboard() {
+      const textarea = document.getElementById("jsonOutput");
+      textarea.select();
+      document.execCommand("copy");
+      alert("JSON이 클립보드에 복사되었습니다.");
+    }
+
+    function downloadJsonFile() {
+      const sorted = sortByOrder(hotKeywords);
+      const json = JSON.stringify(sorted, null, 2);
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hot-keywords.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function clearAllKeywords() {
+      if (!confirm("정말 전체 삭제하시겠습니까?")) return;
+      hotKeywords = [];
+      saveToLocalStorage();
+      renderTable();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadFromLocalStorage();
+      renderTable();
+
+      document.getElementById("btnExportJson").addEventListener("click", showJsonOutput);
+      document.getElementById("btnCopyJson").addEventListener("click", copyJsonToClipboard);
+      document.getElementById("btnHideJson").addEventListener("click", () => {
+        document.getElementById("jsonOutputSection").style.display = "none";
+      });
+      document.getElementById("btnDownloadJson").addEventListener("click", downloadJsonFile);
+      document.getElementById("btnClearAll").addEventListener("click", clearAllKeywords);
+    });
+  </script>
+</body>
+</html>

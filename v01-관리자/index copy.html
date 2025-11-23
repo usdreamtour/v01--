@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>드림투어 | Cruise & Travel</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/common.css" />
+</head>
+<body>
+  
+  <!-- 헤더 -->
+  <div id="site-header"></div>
+  
+  <!-- 메인 -->
+  <main class="container">
+    
+    <!-- HERO / 배너 -->
+    <section class="hero">
+      <!-- 🔹 왼쪽: 슬라이더 영역 -->
+      <div class="banner-area hero-slider">
+        <!-- 슬라이드 1 -->
+        <a href="">
+          <div class="hero-slide active">
+            <div class="hero-slide-bg"
+              style="background-image:url('alaska0.jpg');">
+            </div>
+            <div class="banner-caption">
+              <h1>알래스카 빙하 크루즈의 '진짜' 감동</h1>
+              <p>출발 확정 팀 · 인솔자 동반 · 기항지 투어 포함 프리미엄 크루즈 시리즈</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- 슬라이드 2 -->
+        <a href="">
+          <div class="hero-slide">
+            <div class="hero-slide-bg"
+              style="background-image:url('https://images.pexels.com/photos/325193/pexels-photo-325193.jpeg');">
+            </div>
+            <div class="banner-caption">
+              <h1>지중해 &amp; 유럽 크루즈 컬렉션</h1>
+              <p>바르셀로나, 마르세유, 제노바까지 한 번에 둘러보는 인기 지중해 루트</p>
+            </div>
+          </div>
+        </a>
+
+        <!-- 슬라이드 3 -->
+        <a href="">
+          <div class="hero-slide">
+            <div class="hero-slide-bg"
+              style="background-image:url('https://images.pexels.com/photos/545964/pexels-photo-545964.jpeg');">
+            </div>
+            <div class="banner-caption">
+              <h1>미서부 &amp; 알래스카 콤보 여행</h1>
+              <p>LA·라스베이거스·그랜드캐니언 + 알래스카 크루즈까지 한 번에</p>
+            </div>
+          </div>
+        </a>
+        <!-- 좌우 화살표 -->
+        <button class="hero-nav-btn hero-prev" type="button">&#10094;</button>
+        <button class="hero-nav-btn hero-next" type="button">&#10095;</button>
+
+        <!-- 하단 점(dot) 인디케이터 -->
+        <div class="hero-dots">
+          <button class="hero-dot active" data-slide="0"></button>
+          <button class="hero-dot" data-slide="1"></button>
+          <button class="hero-dot" data-slide="2"></button>
+        </div>
+      </div>
+
+      <!-- 크루즈 간단 설명 / 버튼 -->
+      <aside class="hero-side">
+        <div>
+          <h2>크루즈, 생각보다 더 쉬운 여행</h2>
+          <p>
+            알래스카부터 지중해, 카리브해까지.<br />
+            드림투어 전담 인솔자와 함께라면 처음이라도 안심하고 떠나실 수 있습니다.
+          </p>
+          <div class="hero-badges">
+            <span class="badge">500일 이상 승선 경험</span>
+            <span class="badge">한인 크루즈 전문 인솔자</span>
+            <span class="badge">미주 유일 크루즈 전문 한인 여행사</span>
+          </div>
+        </div>
+        <div class="hero-buttons">
+          <button class="btn-primary" type="button" onclick="location.href='category.html?cat=cruise'">
+            인기 크루즈 상품 보기 →
+          </button>
+          <button class="btn-secondary" type="button" onclick="location.href='quote.html'">
+            맞춤 견적 문의하기
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 추천 상품 섹션 -->
+    <section>
+      <h2 class="section-title">추천 크루즈 &amp; 패키지</h2>
+      <p class="section-subtitle">
+        드림투어가 자신 있게 추천하는 대표 상품입니다.
+        (실제 상품 내용은 나중에 관리자 페이지에서 등록/수정)
+      </p>
+
+      <div class="card-grid" id="homeRecommendedGrid">
+        <!-- JS에서 data/products.json 기반으로 카드 렌더링 -->
+      </div>
+    </section>
+
+    <!-- 🔹 크루즈 안내 3버튼 섹션 -->
+    <section class="info-buttons-section">
+      <div class="info-buttons-container">
+
+        <div class="info-box" onclick="location.href='cruise-guide.html'">
+          <div class="info-icon">✈️</div>
+          <div class="info-title">여행 기본 안내</div>
+        </div>
+
+        <div class="info-box" onclick="location.href='category.html?cat=cruise'">
+          <div class="info-icon">🛳️</div>
+          <div class="info-title">크루즈 상품 보기</div>
+        </div>
+
+        <div class="info-box" onclick="location.href='cruise101.html'">
+          <div class="info-icon">📝</div>
+          <div class="info-title">크루즈 여행 101</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="wide-banner">
+      <img
+        src="banner.png"
+        alt="드림투어 메인 프로모션 배너"
+        class="wide-banner-img"
+      />
+    </section>
+
+  </main>
+
+  <!-- 푸터 -->
+  <div id="site-footer"></div>
+
+  <script>
+    async function loadPartials() {
+      try {
+        const [headerResp, footerResp] = await Promise.all([
+          fetch("partials/header.html"),
+          fetch("partials/footer.html"),
+        ]);
+  
+        const headerHtml = await headerResp.text();
+        const footerHtml = await footerResp.text();
+  
+        document.getElementById("site-header").innerHTML = headerHtml;
+        document.getElementById("site-footer").innerHTML = footerHtml;
+  
+        const yearEl = document.getElementById("year");
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+  
+        const toggleBtn = document.querySelector(".menu-toggle");
+        const navList = document.getElementById("mainNav");
+        if (toggleBtn && navList) {
+          toggleBtn.addEventListener("click", () => {
+            navList.classList.toggle("open");
+          });
+        }
+  
+        window.addEventListener("scroll", function () {
+          const header = document.querySelector("header");
+          const subHeader = document.querySelector(".sub-header-bar");
+  
+          if (header) {
+            if (window.scrollY > 20) header.classList.add("scrolled");
+            else header.classList.remove("scrolled");
+          }
+  
+          if (subHeader) {
+            if (window.scrollY > 50) subHeader.classList.add("hide");
+            else subHeader.classList.remove("hide");
+          }
+        });
+  
+      } catch (err) {
+        console.error("헤더/푸터 로드 에러:", err);
+      }
+    }
+
+    // 🔹 HERO 슬라이더 초기화 (기존 유지)
+    function initHeroSlider() {
+      const slides = document.querySelectorAll(".hero-slide");
+      const dots = document.querySelectorAll(".hero-dot");
+      const prevBtn = document.querySelector(".hero-prev");
+      const nextBtn = document.querySelector(".hero-next");
+
+      if (!slides.length) return;
+
+      let current = 0;
+      let timer = null;
+      const INTERVAL = 5000;
+
+      function showSlide(index) {
+        slides[current].classList.remove("active");
+        dots[current].classList.remove("active");
+
+        current = (index + slides.length) % slides.length;
+
+        slides[current].classList.add("active");
+        dots[current].classList.add("active");
+      }
+
+      function nextSlide() {
+        showSlide(current + 1);
+      }
+
+      function prevSlide() {
+        showSlide(current - 1);
+      }
+
+      function startAuto() {
+        stopAuto();
+        timer = setInterval(nextSlide, INTERVAL);
+      }
+
+      function stopAuto() {
+        if (timer) clearInterval(timer);
+      }
+
+      if (nextBtn) nextBtn.addEventListener("click", () => {
+        nextSlide();
+        startAuto();
+      });
+
+      if (prevBtn) prevBtn.addEventListener("click", () => {
+        prevSlide();
+        startAuto();
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.addEventListener("click", () => {
+          showSlide(idx);
+          startAuto();
+        });
+      });
+
+      const slider = document.querySelector(".hero-slider");
+      if (slider) {
+        slider.addEventListener("mouseenter", stopAuto);
+        slider.addEventListener("mouseleave", startAuto);
+      }
+
+      startAuto();
+    }
+
+    // 🔹 추천 상품: products.json에서 4개 정도 읽어와서 카드 렌더링
+    async function initRecommendedProducts() {
+      const grid = document.getElementById("homeRecommendedGrid");
+      if (!grid) return;
+
+      try {
+        const resp = await fetch("data/products.json");
+        const products = await resp.json();
+
+        const featured = products
+          .filter(p => p.status === "active")
+          .slice(0, 4);
+
+        const cardsHtml = featured.map(p => `
+          <article class="product-card"
+            onclick="location.href='product-detail.html?id=${encodeURIComponent(p.id)}'">
+            <div class="product-thumb"
+              style="background-image:url('${p.thumbnailUrl || ""}');">
+            </div>
+            <div class="product-body">
+              <div class="product-title">
+                ${p.title || ""}
+              </div>
+              <div class="product-category">
+                ${p.label || ""}
+              </div>
+              <div class="product-desc">
+                ${p.shortDescription || ""}
+              </div>
+              <div class="product-meta">
+                ${(p.meta || "")}
+              </div>
+            </div>
+          </article>
+        `).join("");
+
+        grid.innerHTML = cardsHtml;
+
+      } catch (err) {
+        console.error("추천 상품 로드 에러:", err);
+      }
+    }
+
+    // 초기화
+    initHeroSlider();
+    loadPartials();
+    initRecommendedProducts();
+  </script>
+  
+</body>
+</html>

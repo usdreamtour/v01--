@@ -1,0 +1,27 @@
+[
+    {
+      "id": 1,
+      "title": "[공지] 2026 알래스카 크루즈 시리즈 오픈 안내",
+      "date": "2025-11-10",
+      "views": 123,
+      "thumbnailUrl": "https://images.pexels.com/photos/460376/pexels-photo-460376.jpeg",
+      "slug": "notice-2026-alaska-open"
+    },
+    {
+      "id": 2,
+      "title": "[안내] 드림투어 사무실 이전 및 연락처 동일 안내",
+      "date": "2025-10-01",
+      "views": 89,
+      "thumbnailUrl": "https://images.pexels.com/photos/325193/pexels-photo-325193.jpeg",
+      "slug": "notice-office-move"
+    },
+    {
+      "id": 3,
+      "title": "[중요] 크루즈 선사 별 여권/비자 안내 (업데이트)",
+      "date": "2025-09-15",
+      "views": 210,
+      "thumbnailUrl": "https://images.pexels.com/photos/358318/pexels-photo-358318.jpeg",
+      "slug": "notice-passport-visa"
+    }
+  ]
+  

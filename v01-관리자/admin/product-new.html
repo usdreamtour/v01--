@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dream Tour Admin - 새상품 등록</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- 헤더 include -->
+  <div id="admin-header"></div>
+  <script>
+    fetch("header.html")
+      .then(r => r.text())
+      .then(html => document.getElementById("admin-header").innerHTML = html);
+  </script>
+
+  <!-- MAIN -->
+  
+  <main class="admin-main">
+
+    <div class="content-header">
+      <h1 class="page-title" id="pageTitle">상품 관리</h1>
+      <a href="products.html" class="btn btn-outline">← 상품 리스트</a>
+    </div>
+
+    <!-- 탭 네비게이션 -->
+    <div class="tab-nav">
+      <button type="button" class="tab-btn active" data-target="tab-basic">기본 정보</button>
+      <button type="button" class="tab-btn" id="itineraryTabBtn" data-target="tab-itinerary">일정표</button>
+    </div>
+
+    <div class="product-form-wrap">
+
+      <!-- 기본 정보 탭 -->
+      <div class="tab-panel active" id="tab-basic">
+
+      <!-- ===================================================== -->
+      <!-- 1. 기본 정보 -->
+      <!-- ===================================================== -->
+      <section class="settings-card">
+        <h2 class="settings-title">기본 정보</h2>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>상품 상태</label>
+            <div class="inline-options">
+              <label><input type="radio" name="status" checked> 사용</label>
+              <label><input type="radio" name="status"> 미사용</label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>상품 유형</label>
+            <select class="select">
+              <option>크루즈</option>
+              <option>랜드 투어</option>
+              <option>크루즈 + 랜드</option>
+              <option>항공 + 투어 패키지</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>상품명 <span class="required">*</span></label>
+          <input type="text" class="input-text" placeholder="[단 2회 출발] 앵커리지-시애틀 알래스카 9박 10일">
+        </div>
+
+        <div class="form-row">
+          <label>상품 한줄 설명</label>
+          <input type="text" class="input-text" placeholder="프리미엄 알래스카 일정, 단 2회 출발 패키지">
+        </div>
+
+        <div class="form-row">
+          <label>키워드</label>
+          <input type="text" class="input-text" placeholder="예: 알래스카, 프린세스 크루즈, 인사이드패시지, 얼리버드">
+          <p class="form-help">검색 및 태그 노출에 사용됩니다. 쉼표(,)로 구분해 여러 개 입력 가능합니다.</p>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>출발 도시</label>
+            <input type="text" class="input-text" placeholder="예: 시애틀 (Seattle)">
+          </div>
+          <div class="form-row">
+            <label>도착 도시</label>
+            <input type="text" class="input-text" placeholder="예: 시애틀 (Seattle)">
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="form-row">
+            <label>여행 기간</label>
+            <input type="text" class="input-text" placeholder="예: 7박 8일, 9박 10일">
+          </div>
+          <div class="form-row">
+            <label>출발일 표시</label>
+            <input type="text" class="input-text" placeholder="예: 2026년 6~9월 매주 토요일 출발">
+          </div>
+          <div class="form-row">
+            <label>대표 금액</label>
+            <input type="text" class="input-text" placeholder="예: $2,599~">
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- 2. 카테고리 설정 (여러 1차/2차 등록 가능) -->
+      <!-- ===================================================== -->
+      <section class="settings-card">
+        <h2 class="settings-title">카테고리 설정</h2>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>1차 카테고리</label>
+            <select id="cat1Select" class="select">
+              <option value="">선택</option>
+              <option value="alaska">알래스카</option>
+              <option value="med-west">서지중해</option>
+              <option value="med-east">동지중해</option>
+              <option value="asia">동남아/대만</option>
+              <option value="mexico">멕시코/카리브</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label>2차 카테고리</label>
+            <select id="cat2Select" class="select" disabled>
+              <option value="">1차 선택 필요</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <button type="button" id="addCategoryBtn" class="btn small">카테고리 추가</button>
+        </div>
+
+        <div class="form-row">
+          <label>선택된 카테고리</label>
+          <div id="selectedCategories" class="selected-cat-wrap">
+            <p class="empty-text">아직 추가된 카테고리가 없습니다.</p>
+          </div>
+          <input type="hidden" name="categories" id="categoriesInput">
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- 3. 포함 · 불포함 · 기타 안내 및 요금 -->
+      <!-- ===================================================== -->
+      <section class="settings-card">
+        <h2 class="settings-title">포함 · 불포함 · 기타 안내 및 요금</h2>
+      
+        <div class="form-row">
+          <label>포함 사항</label>
+          <textarea class="textarea" rows="4" placeholder="예: 크루즈 선내 숙박, 전일정 식사, 항만세, 공항-항구간 교통 등"></textarea>
+          <p class="form-help">상품에 포함되는 서비스/비용을 자세히 적어주세요.</p>
+        </div>
+      
+        <div class="form-row">
+          <label>불포함 사항</label>
+          <textarea class="textarea" rows="4" placeholder="예: 유류할증료, 선상팁, 선택관광, 개인 경비, 여행자보험 등"></textarea>
+          <p class="form-help">손님이 별도 부담해야 하는 비용을 명확히 적어주세요.</p>
+        </div>
+      
+        <div class="form-row">
+          <label>기타 안내 사항</label>
+          <textarea class="textarea" rows="4" placeholder="예: 여권 유효기간 안내, 비자 여부, 최소 출발 인원, 취소 규정 요약 등"></textarea>
+          <p class="form-help">주의사항, 준비물, 비자/여권, 최소인원 등 기타 안내를 입력하세요.</p>
+        </div>
+      
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>요금 표시 방식</label>
+            <select id="feeModeSelect" class="select">
+              <option value="from">최저가 기준 (예: $2,599~)</option>
+              <option value="fixed">고정 요금 (예: 1인 $2,599)</option>
+              <option value="text">직접 입력</option>
+            </select>
+          </div>
+      
+          <div class="form-row">
+            <label>대표 요금 문구</label>
+            <input id="feeTextInput" type="text" class="input-text" placeholder="예: $2,599~ (2인 1실 기준)">
+            <p class="form-help">상품 카드 및 상세 상단에 노출되는 요금 문구입니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- 4. 노출 설정 -->
+      <!-- ===================================================== -->
+      <section class="settings-card">
+        <h2 class="settings-title">노출 설정</h2>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>노출 상태</label>
+            <div class="inline-options">
+              <label><input type="radio" name="visible" checked> 노출</label>
+              <label><input type="radio" name="visible"> 비노출</label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>노출 우선순위</label>
+            <input type="number" class="input-text" placeholder="0">
+            <p class="form-help">숫자가 작을수록 상단에 노출됩니다. (기본값 0)</p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>메인 화면 노출 여부</label>
+          <div class="inline-options">
+            <label><input type="checkbox" name="isMain" /> 메인 추천 상품 영역에 노출</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label>아이콘 배지</label>
+          <div class="icon-flag-grid">
+            <label class="icon-flag-item">
+              <input type="checkbox" name="iconFlags[]" value="hot" />
+              <span class="icon-flag-badge icon-hot">HOT</span>
+            </label>
+            <label class="icon-flag-item">
+              <input type="checkbox" name="iconFlags[]" value="new" />
+              <span class="icon-flag-badge icon-new">NEW</span>
+            </label>
+            <label class="icon-flag-item">
+              <input type="checkbox" name="iconFlags[]" value="limited" />
+              <span class="icon-flag-badge icon-limited">한정</span>
+            </label>
+            <label class="icon-flag-item">
+              <input type="checkbox" name="iconFlags[]" value="family" />
+              <span class="icon-flag-badge icon-family">가족</span>
+            </label>
+            <label class="icon-flag-item">
+              <input type="checkbox" name="iconFlags[]" value="group" />
+              <span class="icon-flag-badge icon-group">단체</span>
+            </label>
+            <label class="icon-flag-item">
+              <input type="checkbox" name="iconFlags[]" value="luxury" />
+              <span class="icon-flag-badge icon-luxury">럭셔리</span>
+            </label>
+            <label class="icon-flag-item">
+              <input type="checkbox" name="iconFlags[]" value="best" />
+              <span class="icon-flag-badge icon-best">베스트</span>
+            </label>
+            <label class="icon-flag-item">
+              <input type="checkbox" name="iconFlags[]" value="event" />
+              <span class="icon-flag-badge icon-event">이벤트</span>
+            </label>
+            <label class="icon-flag-item">
+              <input type="checkbox" name="iconFlags[]" value="promotion" />
+              <span class="icon-flag-badge icon-promo">프로모션</span>
+            </label>
+            <label class="icon-flag-item">
+              <input type="checkbox" name="iconFlags[]" value="new2" />
+              <span class="icon-flag-badge icon-new">NEW</span>
+            </label>
+          </div>
+          <p class="form-help">
+            선택한 아이콘은 상품 썸네일 상단에 배지 형태로 표시됩니다.
+          </p>
+        </div>
+
+        <div class="form-row">
+          <label>노출 채널</label>
+          <div class="inline-options">
+            <label><input type="checkbox" checked> 웹사이트</label>
+            <label><input type="checkbox"> B2B 파트너 전용</label>
+            <label><input type="checkbox"> 프로모션 전용 랜딩</label>
+          </div>
+          <p class="form-help">상품을 노출할 채널을 선택하세요.</p>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- 5. 대표 이미지 -->
+      <!-- ===================================================== -->
+      <section class="settings-card">
+        <h2 class="settings-title">대표 이미지</h2>
+
+        <div class="form-row">
+          <label>대표 썸네일</label>
+          <div class="image-upload-box">
+            <div class="image-preview empty">
+              <span>이미지 선택</span>
+            </div>
+            <div class="image-upload-meta">
+              <p class="form-help">권장 사이즈: 1200 x 800px 이상, 2MB 이하 JPG/PNG</p>
+              <button class="btn small">파일 선택</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================== -->
+      <!-- 6. 버튼 -->
+      <!-- ===================================================== -->
+      <div class="form-actions">
+        <button class="btn btn-outline">임시 저장</button>
+        <button class="btn">상품 저장</button>
+      </div>
+
+      </div><!-- /tab-basic -->
+
+      <!-- ========================= -->
+      <!-- 일정표 탭 -->
+      <!-- ========================= -->
+      <div class="tab-panel" id="tab-itinerary">
+        <div id="itineraryEmptyMsg" class="settings-card">
+          <h2 class="settings-title">일정표 관리</h2>
+          <p class="empty-text">
+            상품 기본 정보를 먼저 저장한 후 일정표를 등록·수정할 수 있습니다.
+          </p>
+        </div>
+
+        <div id="itineraryFrameWrap" class="itinerary-frame-wrap" style="display:none;">
+          <iframe
+            id="itineraryFrame"
+            src=""
+            frameborder="0"
+            style="width:100%; min-height:900px; border-radius:8px; background:#fff;"
+          ></iframe>
+        </div>
+      </div><!-- /tab-itinerary -->
+
+    </div><!-- /product-form-wrap -->
+  </main>
+
+<script>
+    const categoryMap = {
+      alaska: [
+        { value: "seattle", label: "시애틀 출발" },
+        { value: "vancouver", label: "밴쿠버 출발" },
+        { value: "whittier", label: "휘티어 출발" }
+      ],
+      "med-west": [
+        { value: "rome", label: "로마 출발" },
+        { value: "barcelona", label: "바르셀로나 출발" }
+      ],
+      "med-east": [
+        { value: "athens", label: "아테네 출발" },
+        { value: "ven", label: "베네치아 출발" }
+      ],
+      asia: [
+        { value: "taipei", label: "타이페이 출발" },
+        { value: "tokyo", label: "도쿄 출발" }
+      ],
+      mexico: [
+        { value: "la", label: "LA 출발" },
+        { value: "san", label: "샌디에이고 출발" }
+      ]
+    };
+
+    const cat1Select = document.getElementById("cat1Select");
+    const cat2Select = document.getElementById("cat2Select");
+    const addCategoryBtn = document.getElementById("addCategoryBtn");
+    const selectedWrap = document.getElementById("selectedCategories");
+    const categoriesInput = document.getElementById("categoriesInput");
+
+    let selectedCategories = [];
+
+    if (cat1Select && cat2Select) {
+      cat1Select.addEventListener("change", () => {
+        const val = cat1Select.value;
+        const list = categoryMap[val] || [];
+        cat2Select.innerHTML = "";
+        if (list.length === 0) {
+          cat2Select.disabled = true;
+          cat2Select.innerHTML = `<option value="">1차 선택 필요</option>`;
+        } else {
+          cat2Select.disabled = false;
+          cat2Select.innerHTML = `<option value="">선택</option>`;
+          list.forEach(item => {
+            const opt = document.createElement("option");
+            opt.value = item.value;
+            opt.textContent = item.label;
+            cat2Select.appendChild(opt);
+          });
+        }
+      });
+    }
+
+    if (addCategoryBtn) {
+      addCategoryBtn.onclick = () => {
+        const c1 = cat1Select.value;
+        const c2 = cat2Select.value;
+        const c1Label = cat1Select.options[cat1Select.selectedIndex]?.textContent || "";
+        const c2Label = cat2Select.options[cat2Select.selectedIndex]?.textContent || "";
+
+        if (!c1 || !c2) {
+          alert("1차와 2차 카테고리를 모두 선택해 주세요.");
+          return;
+        }
+
+        // 중복 체크
+        const exists = selectedCategories.some(x => x.c1 === c1 && x.c2 === c2);
+        if (exists) {
+          alert("이미 추가된 카테고리입니다.");
+          return;
+        }
+
+        selectedCategories.push({ c1, c1Label, c2, c2Label });
+        renderSelected();
+      };
+    }
+
+    function renderSelected() {
+      selectedWrap.innerHTML = "";
+
+      if (selectedCategories.length === 0) {
+        selectedWrap.innerHTML = "<p class='empty-text'>아직 추가된 카테고리가 없습니다.</p>";
+      } else {
+        selectedCategories.forEach((item, idx) => {
+          const chip = document.createElement("div");
+          chip.className = "selected-cat-chip";
+          chip.innerHTML = `
+            ${item.c1Label} / ${item.c2Label}
+            <button data-idx="${idx}">✕</button>
+          `;
+          selectedWrap.appendChild(chip);
+        });
+      }
+
+      categoriesInput.value = selectedCategories
+        .map(x => `${x.c1}:${x.c2}`)
+        .join("|");
+
+      // 삭제 버튼 이벤트
+      selectedWrap.querySelectorAll("button[data-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.getAttribute("data-idx"), 10);
+          selectedCategories.splice(idx, 1);
+          renderSelected();
+        });
+      });
+    }
+
+    // 요금 표시 방식 처리
+    const feeModeSelect = document.getElementById("feeModeSelect");
+    const feeTextInput = document.getElementById("feeTextInput");
+
+    function updateFeeMode() {
+      const mode = feeModeSelect.value;
+      if (mode === "text") {
+        feeTextInput.disabled = false;
+        feeTextInput.placeholder = "예: 1인당 요금은 별도 문의 바랍니다.";
+      } else if (mode === "from") {
+        feeTextInput.disabled = false;
+        if (!feeTextInput.value) {
+          feeTextInput.placeholder = "예: $2,599~ (2인 1실 기준)";
+        }
+      } else if (mode === "fixed") {
+        feeTextInput.disabled = false;
+        if (!feeTextInput.value) {
+          feeTextInput.placeholder = "예: $2,599 (고정 요금)";
+        }
+      }
+    }
+
+    if (feeModeSelect && feeTextInput) {
+      feeModeSelect.addEventListener("change", updateFeeMode);
+      updateFeeMode(); // 초기 세팅
+    }
+
+    // ===== 상품 관리 탭 / 일정표 연동 =====
+    const params = new URLSearchParams(location.search);
+    const productId = params.get("id");
+    const isNew = !productId;
+
+    const pageTitleEl = document.getElementById("pageTitle");
+    const itineraryTabBtn = document.getElementById("itineraryTabBtn");
+    const itineraryEmptyMsg = document.getElementById("itineraryEmptyMsg");
+    const itineraryFrameWrap = document.getElementById("itineraryFrameWrap");
+    const itineraryFrame = document.getElementById("itineraryFrame");
+
+    if (isNew) {
+      document.title = "Dream Tour Admin - 상품 관리 (새 상품)";
+      if (pageTitleEl) pageTitleEl.textContent = "상품 관리 (새 상품)";
+      if (itineraryTabBtn) {
+        itineraryTabBtn.classList.add("tab-disabled");
+        itineraryTabBtn.title = "상품 저장 후 이용 가능";
+      }
+    } else {
+      document.title = "Dream Tour Admin - 상품 관리";
+      if (pageTitleEl) pageTitleEl.textContent = "상품 관리";
+      if (itineraryFrame) {
+        itineraryFrame.src = "product-itinerary.html?productId=" + encodeURIComponent(productId);
+        if (itineraryEmptyMsg) itineraryEmptyMsg.style.display = "none";
+        if (itineraryFrameWrap) itineraryFrameWrap.style.display = "block";
+      }
+    }
+
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.id === "itineraryTabBtn" && isNew) {
+          alert("먼저 상품을 저장한 후 일정표를 등록할 수 있습니다.");
+          return;
+        }
+        const targetId = btn.getAttribute("data-target");
+        tabButtons.forEach(b => b.classList.remove("active"));
+        tabPanels.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const panel = document.getElementById(targetId);
+        if (panel) panel.classList.add("active");
+      });
+    });
+
+  </script>
+
+</body>
+</html>

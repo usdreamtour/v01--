@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>찾아오시는 길 | 드림투어</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/common.css" />
+
+  <!-- 페이지 전용 살짝 스타일 -->
+  <style>
+    .location-box h2 {
+      margin-bottom: 20px;
+    }
+    .location-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+    .location-info {
+      flex: 1 1 260px;
+      min-width: 260px;
+    }
+    .location-info h3 {
+      margin-top: 20px;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+    .location-info p,
+    .location-info li {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .location-map {
+      flex: 1 1 320px;
+      min-width: 320px;
+    }
+    .map-embed {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    }
+    .map-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 768px) {
+      .location-layout {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 헤더 -->
+  <div id="site-header"></div>
+
+  <main class="container">
+    <!-- 빵부스러기 -->
+    <div class="breadcrumbs">
+      <a href="index.html">홈</a> > <span>찾아오시는 길</span>
+    </div>
+
+    <!-- 본문 박스 -->
+    <section class="blog-content-box location-box">
+      <h2>지점 · 영업시간 안내</h2>
+
+      <div class="location-layout">
+        <!-- 왼쪽: 상담/연락처/영업시간 -->
+        <div class="location-info">
+
+          <p>
+            드림투어 예약 및 상담은 아래 대표 연락처로 문의해 주세요.<br />
+            (모든 통화 내용은 서비스 품질 향상을 위해 녹취될 수 있습니다.)
+          </p>
+          <br />
+          <ul class="about-list">
+            <!-- 👉 실제 번호/메일로 교체해서 사용하기 -->
+            <li><strong>미국 대표번호</strong> : 206-000-0000</li>
+            <li><strong>카카오톡</strong> : 드림투어 상담 (@usdreamtour)</li>
+            <li><strong>이메일</strong> : info@dreamtour.com</li>
+            <li><strong>상담 가능 시간</strong> : 월–금 오전 9시 ~ 오후 6시 (시애틀 기준)</li>
+            <li>
+                <strong>Address</strong> : 0000 Sample St, Seattle, WA 98101, USA
+              </li>
+          </ul>
+
+          <br />
+          <p style="margin-top: 10px; font-size: 13px; color: #666;">
+            방문 상담은 사전 예약제로 운영됩니다. 방문 전 반드시 전화 또는 카카오톡으로
+            상담 예약을 해 주시기 바랍니다.
+          </p>
+        </div>
+
+        <!-- 오른쪽: 지도 -->
+        <div class="location-map">
+          <h3>오시는 길</h3>
+          <p style="font-size: 14px; margin-bottom: 10px;">
+            아래 지도를 클릭하시면 구글 지도로 연동되어 길찾기 안내를 받으실 수 있습니다.
+          </p>
+          <div class="map-embed">
+            <!-- 👉 구글맵에서 '드림투어' 위치 퍼오기 코드로 src 교체하기 -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5409.454305036669!2d-122.31549628804177!3d47.31966860762728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5490577a29818ad1%3A0x3d3ebe76b16791c6!2s31434%20Pacific%20Hwy%20S%2C%20Federal%20Way%2C%20WA%2098003!5e0!3m2!1sko!2sus!4v1763508470601!5m2!1sko!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+      <br />
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <div id="site-footer"></div>
+
+  <script>
+    // 헤더/푸터 + 내비 로딩 (다른 페이지랑 동일 패턴으로)
+    async function initHeaderNav() {
+      const nav = document.getElementById("mainNav");
+      if (!nav) return;
+
+      try {
+        const resp = await fetch("data/categories.json");
+        const categories = await resp.json();
+
+        nav.innerHTML = "";
+
+        Object.values(categories).forEach(cat => {
+          const hasSub = Array.isArray(cat.subcategories) && cat.subcategories.length > 0;
+
+          const li = document.createElement("li");
+          li.className = "nav-item" + (hasSub ? " has-sub" : "");
+
+          const a = document.createElement("a");
+          a.href = `category.html?cat=${encodeURIComponent(cat.slug)}`;
+          a.textContent = cat.name || "";
+          a.className = "nav-link";
+          li.appendChild(a);
+
+          if (hasSub) {
+            const subUl = document.createElement("ul");
+            subUl.className = "nav-sub";
+
+            cat.subcategories.forEach(sub => {
+              const subLi = document.createElement("li");
+              const subA = document.createElement("a");
+              subA.textContent = sub.name || "";
+              subA.href = `category.html?cat=${encodeURIComponent(cat.slug)}&sub=${encodeURIComponent(sub.id)}`;
+              subLi.appendChild(subA);
+              subUl.appendChild(subLi);
+            });
+
+            li.appendChild(subUl);
+          }
+
+          nav.appendChild(li);
+        });
+
+        // 고정 메뉴
+        const quoteLi = document.createElement("li");
+        quoteLi.className = "nav-item";
+        quoteLi.innerHTML = `<a href="quote.html" class="nav-link">견적문의</a>`;
+        nav.appendChild(quoteLi);
+
+        const blogLi = document.createElement("li");
+        blogLi.className = "nav-item";
+        blogLi.innerHTML = `<a href="general.html?section=notice" class="nav-link">드림</a>`;
+        nav.appendChild(blogLi);
+
+      } catch (err) {
+        console.error("카테고리 내비게이션 로드 에러:", err);
+      }
+    }
+
+    async function loadPartials() {
+      try {
+        const [headerResp, footerResp] = await Promise.all([
+          fetch("partials/header.html"),
+          fetch("partials/footer.html"),
+        ]);
+
+        const headerHtml = await headerResp.text();
+        const footerHtml = await footerResp.text();
+
+        document.getElementById("site-header").innerHTML = headerHtml;
+        document.getElementById("site-footer").innerHTML = footerHtml;
+
+        const yearEl = document.getElementById("year");
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+
+        const toggleBtn = document.querySelector(".menu-toggle");
+        const navList = document.getElementById("mainNav");
+        if (toggleBtn && navList) {
+          toggleBtn.addEventListener("click", () => {
+            navList.classList.toggle("open");
+          });
+        }
+
+        window.addEventListener("scroll", function () {
+          const header = document.querySelector("header");
+          const subHeader = document.querySelector(".sub-header-bar");
+          if (header) {
+            if (window.scrollY > 20) header.classList.add("scrolled");
+            else header.classList.remove("scrolled");
+          }
+          if (subHeader) {
+            if (window.scrollY > 50) subHeader.classList.add("hide");
+            else subHeader.classList.remove("hide");
+          }
+        });
+
+        initHeaderNav();
+      } catch (err) {
+        console.error("헤더/푸터 로드 에러:", err);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadPartials);
+  </script>
+</body>
+</html>

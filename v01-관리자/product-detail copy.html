@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>상품 상세 | 드림투어</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/common.css" />
+</head>
+<body>
+  <!-- 헤더 -->
+  <div id="site-header"></div>
+
+  <!-- 메인 -->
+  <main class="container">
+
+    <div class="breadcrumbs">
+      <a href="index.html">홈</a> > 
+      <a href="#" id="breadcrumbCategory">카테고리</a> > 
+      <span id="breadcrumbCurrent">상품 상세</span>
+    </div>
+
+    <div class="detail-wrapper">
+
+      <!-- 왼쪽 메인 영역 -->
+      <div class="detail-main" id="printArea">
+
+        <!-- 제목 / 한줄 설명 -->
+        <h1 class="detail-title" id="mainTitle">[상품 제목]</h1>
+        <p class="detail-tagline" id="mainTagline">[상품 한줄 설명]</p>
+
+        <!-- 상품소개 / 일정표 / 상세정보 탭 (앵커 점프) -->
+        <nav class="detail-tabs">
+          <a href="#productIntro" class="detail-tab-link">상품소개</a>
+          <a href="#itinerarySection" class="detail-tab-link">일정표</a>
+          <a href="#detailInfoSection" class="detail-tab-link">상세정보</a>
+        </nav>
+
+        <!-- 🔹 상품 소개 영역 (intro.blocks에서 동적 렌더링) -->
+        <section class="detail-custom-area" id="productIntro">
+          <!-- JS에서 intro.blocks 기반으로 채움 -->
+        </section>
+
+        <!-- 일정표 -->
+        <h2 class="detail-section-title" id="itinerarySection">일정표</h2>
+
+        <div class="itinerary-list" id="itineraryList">
+          <!-- JS에서 itinerary 배열 기반으로 채움 -->
+        </div>
+
+        <!-- 포함 / 불포함 (양옆) + 기타 안내 (아래 가로로 길게) -->
+        <section class="detail-info-row" id="detailInfoSection">
+          <div class="detail-info-box">
+            <h2 class="detail-section-title">포함사항</h2>
+            <ul class="detail-list" id="includedList">
+              <!-- JSON details.included -->
+            </ul>
+          </div>
+
+          <div class="detail-info-box">
+            <h2 class="detail-section-title">불포함사항</h2>
+            <ul class="detail-list" id="excludedList">
+              <!-- JSON details.excluded -->
+            </ul>
+          </div>
+        </section>
+
+        <section class="detail-extra-box">
+          <h2 class="detail-section-title">기타 안내사항</h2>
+          <ul class="detail-list" id="notesList">
+            <!-- JSON details.notes -->
+          </ul>
+        </section>
+      </div>
+
+      <!-- 오른쪽 사이드 영역 -->
+      <aside>
+        <div class="detail-sidebar detail-sidebar-scroll">
+          
+          <!-- 제목 / 한줄 설명 / 태그(필) -->
+          <h1 class="detail-title" id="sidebarTitle">[상품 제목]</h1>
+          <p class="detail-tagline" id="sidebarTagline">[상품 한줄 설명]</p>
+          <!-- 썸네일 (JSON에서 채움) -->
+        <div class="detail-thumb" id="detailThumb"></div>
+          <div class="detail-pills" id="sidebarPills">
+            <!-- JSON pills 배열 -->
+          </div>
+
+          <!-- 여행지역 / 출발일 정보 (meta에서 가져오거나 없으면 비움) -->
+          <div class="detail-meta-box">
+            <div class="detail-meta-row">
+              <span class="detail-meta-label">여행지역</span>
+              <span class="detail-meta-value" id="metaTravelArea">-</span>
+            </div>
+            <div class="detail-meta-row">
+              <span class="detail-meta-label">출발일</span>
+              <span class="detail-meta-value" id="metaDeparture">-</span>
+            </div>
+          </div>
+
+          <!-- 공유 / 프린트 버튼 -->
+          <div class="detail-share-row">
+            <button type="button" class="btn-secondary detail-share-btn" id="btnShare">
+              공유하기
+            </button>
+            <button type="button" class="btn-secondary detail-print-btn" id="btnPrint">
+              프린트
+            </button>
+          </div>
+
+          <div class="callout">
+            <strong>상품 문의</strong>
+            <div class="detail-contact-info">
+              <div>대표번호: 206-200-3113</div>
+              <div>이메일: info@usdreamtour.com</div>
+            </div>
+          </div>
+
+          <button class="btn-primary btn-block"
+            type="button"
+            onclick="location.href='quote.html'">
+            이 상품 문의하기
+          </button>
+
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- 같은 카테고리 다른 상품 / 드림투어 추천 상품 -->
+    <section class="related-section" id="relatedSection">
+      <h2 class="section-title">이 상품과 함께 보면 좋은 상품</h2>
+      <p class="section-subtitle">
+        같은 카테고리의 다른 상품 또는 드림투어 추천 상품입니다.
+      </p>
+      <div class="card-grid" id="relatedGrid">
+        <!-- JS에서 JSON 기반으로 채움 -->
+      </div>
+    </section>
+
+    <!-- 맨 위로 이동 버튼 -->
+    <button type="button" class="scroll-top-btn" id="scrollTopBtn">
+      ▲
+    </button>
+
+  </main>
+
+  <!-- 푸터 -->
+  <div id="site-footer"></div>
+
+  <!-- JS -->
+  <script>
+    // ✅ 카테고리/섭카테고리로 헤더 메뉴 만들기
+async function initHeaderNav() {
+  const nav = document.getElementById("mainNav");
+  if (!nav) return;
+
+  try {
+    const resp = await fetch("data/categories.json");
+    const categories = await resp.json();
+
+    // 비우고 다시 채우기
+    nav.innerHTML = "";
+
+    // categories.json: { "cruise": {...}, "northamerica": {...}, ... }
+    Object.values(categories).forEach(cat => {
+      const hasSub = Array.isArray(cat.subcategories) && cat.subcategories.length > 0;
+
+      const li = document.createElement("li");
+      li.className = "nav-item" + (hasSub ? " has-sub" : "");
+
+      // 상위 카테고리 링크
+      const a = document.createElement("a");
+      a.href = `category.html?cat=${encodeURIComponent(cat.slug)}`;
+      a.textContent = cat.name || "";
+      a.className = "nav-link";
+      li.appendChild(a);
+
+      // 서브 카테고리 (드롭다운)
+      if (hasSub) {
+        const subUl = document.createElement("ul");
+        subUl.className = "nav-sub";
+
+        cat.subcategories.forEach(sub => {
+          const subLi = document.createElement("li");
+          const subA = document.createElement("a");
+          subA.textContent = sub.name || "";
+          // 예: category.html?cat=cruise&sub=cruise-alaska
+          subA.href = `category.html?cat=${encodeURIComponent(cat.slug)}&sub=${encodeURIComponent(sub.id)}`;
+          subLi.appendChild(subA);
+          subUl.appendChild(subLi);
+        });
+
+        li.appendChild(subUl);
+      }
+
+      nav.appendChild(li);
+    });
+
+    // ✅ 여기서부터는 "정적인" 메뉴 2개 추가 (맨 끝에)
+    const quoteLi = document.createElement("li");
+    quoteLi.className = "nav-item";
+    quoteLi.innerHTML = `<a href="quote.html" class="nav-link">견적문의</a>`;
+    nav.appendChild(quoteLi);
+
+
+  } catch (err) {
+    console.error("카테고리 내비게이션 로드 에러:", err);
+  }
+}
+
+
+    async function loadPartials() {
+      try {
+        const [headerResp, footerResp] = await Promise.all([
+          fetch("partials/header.html"),
+          fetch("partials/footer.html"),
+        ]);
+  
+        const headerHtml = await headerResp.text();
+        const footerHtml = await footerResp.text();
+  
+        document.getElementById("site-header").innerHTML = headerHtml;
+        document.getElementById("site-footer").innerHTML = footerHtml;
+
+         // ✅ 헤더 HTML이 DOM에 들어간 후에 메뉴 생성
+        initHeaderNav();
+
+        // 연도 자동
+        const yearEl = document.getElementById("year");
+        if (yearEl) {
+          yearEl.textContent = new Date().getFullYear();
+        }
+
+        // 모바일 메뉴 토글
+        const toggleBtn = document.querySelector(".menu-toggle");
+        const navList = document.getElementById("mainNav");
+        if (toggleBtn && navList) {
+          toggleBtn.addEventListener("click", () => {
+            navList.classList.toggle("open");
+          });
+        }
+
+        // 스크롤 시 헤더 효과 + 작은 네비 숨김
+        window.addEventListener("scroll", function () {
+          const header = document.querySelector("header");
+          const subHeader = document.querySelector(".sub-header-bar");
+
+          if (header) {
+            if (window.scrollY > 20) {
+              header.classList.add("scrolled");
+            } else {
+              header.classList.remove("scrolled");
+            }
+          }
+
+          if (subHeader) {
+            if (window.scrollY > 50) {
+              subHeader.classList.add("hide");
+            } else {
+              subHeader.classList.remove("hide");
+            }
+          }
+        });
+      } catch (err) {
+        console.error("헤더/푸터 로드 에러:", err);
+      }
+    }
+
+    // ✅ 공유/프린트 버튼
+    function initDetailPageExtra() {
+      const shareBtn = document.getElementById("btnShare");
+      const printBtn = document.getElementById("btnPrint");
+
+      if (shareBtn) {
+        shareBtn.addEventListener("click", async () => {
+          const title = document.getElementById("mainTitle")?.textContent || document.title;
+          const shareData = {
+            title: title,
+            text: "드림투어 상품 안내",
+            url: window.location.href,
+          };
+
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+            } catch (e) {
+              console.log("공유 취소 또는 에러:", e);
+            }
+          } else {
+            try {
+              await navigator.clipboard.writeText(window.location.href);
+              alert("현재 페이지 주소가 클립보드에 복사되었습니다.");
+            } catch (e) {
+              alert("이 브라우저에서는 자동 공유가 지원되지 않습니다.\n주소창의 URL을 직접 복사해 주세요.");
+            }
+          }
+        });
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener("click", () => {
+          window.print();
+        });
+      }
+    }
+
+    // ✅ 맨 위로 이동 버튼
+    function setupScrollTopButton() {
+      const btn = document.getElementById("scrollTopBtn");
+      if (!btn) return;
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+          btn.classList.add("show");
+        } else {
+          btn.classList.remove("show");
+        }
+      });
+
+      btn.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        });
+      });
+    }
+
+    // ✅ URL 파라미터 헬퍼
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    // ✅ intro.blocks 렌더링
+    function renderIntro(intro) {
+      const container = document.getElementById("productIntro");
+      if (!container) return;
+      container.innerHTML = "";
+
+      if (!intro || !Array.isArray(intro.blocks)) {
+        // intro 없으면 안내 문구 하나만
+        const p = document.createElement("p");
+        p.textContent = "상품 소개는 준비 중입니다.";
+        container.appendChild(p);
+        return;
+      }
+
+      intro.blocks.forEach(block => {
+        if (block.type === "text") {
+          const wrap = document.createElement("div");
+          wrap.className = "detail-intro-text-block";
+          if (block.title) {
+            const h2 = document.createElement("h2");
+            h2.className = "detail-section-title";
+            h2.textContent = block.title;
+            wrap.appendChild(h2);
+          }
+          if (block.body) {
+            const p = document.createElement("p");
+            p.innerHTML = block.body.replace(/\n/g, "<br />");
+            wrap.appendChild(p);
+          }
+          container.appendChild(wrap);
+        } else if (block.type === "image" && Array.isArray(block.images)) {
+          const imgWrap = document.createElement("div");
+          imgWrap.className = "detail-intro-image-block";
+          block.images.forEach(img => {
+            const figure = document.createElement("figure");
+            figure.className = "detail-intro-figure";
+            const imageEl = document.createElement("img");
+            imageEl.src = img.url;
+            imageEl.alt = img.alt || "";
+            imageEl.className = "detail-intro-img";
+            figure.appendChild(imageEl);
+            if (img.caption) {
+              const cap = document.createElement("figcaption");
+              cap.textContent = img.caption;
+              figure.appendChild(cap);
+            }
+            imgWrap.appendChild(figure);
+          });
+          container.appendChild(imgWrap);
+        }
+      });
+    }
+
+    // ✅ 일정표 렌더링
+    function renderItinerary(itinerary) {
+      const container = document.getElementById("itineraryList");
+      if (!container) return;
+      container.innerHTML = "";
+
+      if (!Array.isArray(itinerary) || itinerary.length === 0) {
+        const p = document.createElement("p");
+        p.textContent = "상세 일정은 추후 업데이트될 예정입니다.";
+        container.appendChild(p);
+        return;
+      }
+
+      itinerary.forEach(day => {
+        const item = document.createElement("div");
+        item.className = "itinerary-item";
+
+        const dayDiv = document.createElement("div");
+        dayDiv.className = "it-day";
+        dayDiv.textContent = (day.dayNumber || "") + "일차";
+        item.appendChild(dayDiv);
+
+        const body = document.createElement("div");
+        body.className = "it-body";
+
+        // 투어내용
+        const rowTour = document.createElement("div");
+        rowTour.className = "it-row";
+        const labelTour = document.createElement("span");
+        labelTour.className = "it-label";
+        labelTour.textContent = "투어내용";
+        const textTour = document.createElement("p");
+        textTour.className = "it-text";
+
+        if (Array.isArray(day.contents)) {
+          textTour.innerHTML = day.contents.map(c => c).join("<br />");
+        } else if (typeof day.contents === "string") {
+          textTour.textContent = day.contents;
+        } else {
+          textTour.textContent = "-";
+        }
+
+        rowTour.appendChild(labelTour);
+        rowTour.appendChild(textTour);
+        body.appendChild(rowTour);
+
+        // 식사
+        const rowMeals = document.createElement("div");
+        rowMeals.className = "it-row";
+        const labelMeals = document.createElement("span");
+        labelMeals.className = "it-label";
+        labelMeals.textContent = "식사";
+        const textMeals = document.createElement("p");
+        textMeals.className = "it-text";
+
+        if (day.meals) {
+          const b = day.meals.breakfast || "-";
+          const l = day.meals.lunch || "-";
+          const d = day.meals.dinner || "-";
+          textMeals.textContent = `조: ${b} / 중: ${l} / 석: ${d}`;
+        } else {
+          textMeals.textContent = "-";
+        }
+
+        rowMeals.appendChild(labelMeals);
+        rowMeals.appendChild(textMeals);
+        body.appendChild(rowMeals);
+
+        // 호텔
+        const rowHotel = document.createElement("div");
+        rowHotel.className = "it-row";
+        const labelHotel = document.createElement("span");
+        labelHotel.className = "it-label";
+        labelHotel.textContent = "호텔";
+        const textHotel = document.createElement("p");
+        textHotel.className = "it-text";
+
+        if (day.hotel) {
+          textHotel.textContent = day.hotel.name || day.hotel.description || "-";
+        } else {
+          textHotel.textContent = "-";
+        }
+
+        rowHotel.appendChild(labelHotel);
+        rowHotel.appendChild(textHotel);
+        body.appendChild(rowHotel);
+
+        item.appendChild(body);
+        container.appendChild(item);
+      });
+    }
+
+    // ✅ 포함/불포함/기타 안내 렌더링
+    function renderDetails(details) {
+      const includedUl = document.getElementById("includedList");
+      const excludedUl = document.getElementById("excludedList");
+      const notesUl = document.getElementById("notesList");
+
+      if (includedUl) {
+        includedUl.innerHTML = "";
+        if (details && Array.isArray(details.included)) {
+          details.included.forEach(t => {
+            const li = document.createElement("li");
+            li.textContent = t;
+            includedUl.appendChild(li);
+          });
+        }
+      }
+
+      if (excludedUl) {
+        excludedUl.innerHTML = "";
+        if (details && Array.isArray(details.excluded)) {
+          details.excluded.forEach(t => {
+            const li = document.createElement("li");
+            li.textContent = t;
+            excludedUl.appendChild(li);
+          });
+        }
+      }
+
+      if (notesUl) {
+        notesUl.innerHTML = "";
+        if (details && Array.isArray(details.notes)) {
+          details.notes.forEach(t => {
+            const li = document.createElement("li");
+            li.textContent = t;
+            notesUl.appendChild(li);
+          });
+        }
+      }
+    }
+
+    // ✅ 추천 상품 렌더링
+    function renderRelated(products, currentProduct) {
+      const section = document.getElementById("relatedSection");
+      const grid = document.getElementById("relatedGrid");
+      if (!section || !grid) return;
+
+      const others = products
+        .filter(p => p.status === "active" && p.id !== currentProduct.id)
+        .slice(0, 3);
+
+      if (others.length === 0) {
+        // 다른 상품이 없으면 추천 섹션 숨김
+        section.style.display = "none";
+        return;
+      }
+
+      grid.innerHTML = others.map(p => `
+        <article class="product-card"
+          onclick="location.href='product-detail.html?id=${encodeURIComponent(p.id)}'">
+          <div class="product-thumb"
+            style="background-image:url('${p.thumbnailUrl || ""}');">
+          </div>
+          <div class="product-body">
+            <div class="product-title">${p.title || ""}</div>
+            <div class="product-category">${p.label || ""}</div>
+            <div class="product-desc">
+              ${p.shortDescription || ""}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // ✅ 브레드크럼 업데이트 (categories.json 사용)
+    function updateBreadcrumb(product, categoriesMap) {
+      const catLink = document.getElementById("breadcrumbCategory");
+      const currentSpan = document.getElementById("breadcrumbCurrent");
+
+      if (!product) return;
+
+      // 기본값: 첫 번째 카테고리 사용
+      let mainCatSlug = null;
+      if (Array.isArray(product.categories) && product.categories.length > 0) {
+        mainCatSlug = product.categories[0].categorySlug;
+      }
+
+      if (categoriesMap && mainCatSlug && categoriesMap[mainCatSlug]) {
+        const catData = categoriesMap[mainCatSlug];
+        if (catLink) {
+          catLink.textContent = catData.name || "카테고리";
+          catLink.href = `category.html?cat=${encodeURIComponent(catData.slug)}`;
+        }
+      } else {
+        if (catLink) {
+          catLink.textContent = "상품 목록";
+          catLink.href = "category.html";
+        }
+      }
+
+      if (currentSpan) {
+        currentSpan.textContent = product.title || "상품 상세";
+      }
+    }
+
+    // ✅ products.json + categories.json 로드 & 페이지 채우기
+    async function loadProductDetail() {
+      try {
+        const idParam = getQueryParam("id");
+        const slugParam = getQueryParam("slug");
+
+        const [productsResp, categoriesResp] = await Promise.all([
+          fetch("data/products.json"),
+          fetch("data/categories.json")
+        ]);
+
+        const products = await productsResp.json();
+        const categoriesJson = await categoriesResp.json().catch(() => ({}));
+
+        // categories.json은 { "cruise": {...}, "northamerica": {...}, ... } 구조라고 가정
+        const categoriesMap = categoriesJson || {};
+
+        let product = null;
+
+        if (idParam) {
+          const idNum = Number(idParam);
+          product = products.find(p => Number(p.id) === idNum);
+        } 
+        if (!product && slugParam) {
+          product = products.find(p => p.slug === slugParam);
+        }
+        if (!product && products.length > 0) {
+          // 없으면 첫 상품을 fallback으로
+          product = products[0];
+        }
+
+        if (!product) {
+          alert("상품 정보를 찾을 수 없습니다.");
+          return;
+        }
+
+        // 문서 제목
+        if (product.title) {
+          document.title = `${product.title} | 드림투어`;
+        }
+
+        // 메인 썸네일
+        const thumb = document.getElementById("detailThumb");
+        if (thumb && product.thumbnailUrl) {
+          thumb.style.backgroundImage = `url('${product.thumbnailUrl}')`;
+        }
+
+        // 제목 / 한줄설명
+        const mainTitle = document.getElementById("mainTitle");
+        const mainTagline = document.getElementById("mainTagline");
+        const sidebarTitle = document.getElementById("sidebarTitle");
+        const sidebarTagline = document.getElementById("sidebarTagline");
+
+        if (mainTitle) mainTitle.textContent = product.title || "";
+        if (sidebarTitle) sidebarTitle.textContent = product.title || "";
+
+        const tagline = product.tagline || product.shortDescription || "";
+        if (mainTagline) mainTagline.textContent = tagline;
+        if (sidebarTagline) sidebarTagline.textContent = tagline;
+
+        // pills
+        const pillsWrap = document.getElementById("sidebarPills");
+        if (pillsWrap) {
+          pillsWrap.innerHTML = "";
+          if (Array.isArray(product.pills)) {
+            product.pills.forEach(text => {
+              const span = document.createElement("span");
+              span.className = "detail-pill";
+              span.textContent = text;
+              pillsWrap.appendChild(span);
+            });
+          }
+        }
+
+        // meta (여행지역 / 출발일 등) - 선택 필드
+        const meta = product.meta || {};
+        const areaEl = document.getElementById("metaTravelArea");
+        const depEl = document.getElementById("metaDeparture");
+        if (areaEl) areaEl.textContent = meta.travelArea || "-";
+        if (depEl) depEl.textContent = meta.departure || "-";
+
+        // intro / 일정 / 상세정보 랜더링
+        renderIntro(product.intro);
+        renderItinerary(product.itinerary);
+        renderDetails(product.details || {});
+
+        // 브레드크럼 업데이트
+        updateBreadcrumb(product, categoriesMap);
+
+        // 추천 상품
+        renderRelated(products, product);
+
+      } catch (err) {
+        console.error("상품 상세 로드 에러:", err);
+      }
+    }
+
+    function initHotKeywords() {
+  const btn = document.querySelector(".hot-item");
+  if (!btn) return;
+
+  const hotList = [
+    { text: "알래스카 크루즈 특가 🔥", url: "product-detail.html?id=alaska" },
+    { text: "지중해 크루즈 베스트 👍", url: "product-detail.html?id=med" },
+    { text: "서부 캐나다 록키 추천 🏔️", url: "product-detail.html?id=rocky" },
+    { text: "유럽+지중해 패키지 ⚓", url: "product-detail.html?id=europe" }
+  ];
+
+  let index = 0;
+
+  // 최초 표시
+  btn.textContent = hotList[index].text;
+  btn.dataset.url = hotList[index].url;
+  btn.classList.add("show");
+
+  // 클릭 시 이동
+  btn.addEventListener("click", () => {
+    if (btn.dataset.url) location.href = btn.dataset.url;
+  });
+
+  // 순환
+  setInterval(() => {
+    btn.classList.remove("show");
+
+    setTimeout(() => {
+      index = (index + 1) % hotList.length;
+      btn.textContent = hotList[index].text;
+      btn.dataset.url = hotList[index].url;
+      btn.classList.add("show");
+    }, 200);
+  }, 3000);
+}
+
+
+// ✅ 초기 실행
+document.addEventListener("DOMContentLoaded", () => {
+      loadPartials().then(() => {
+        initHotKeywords();
+      });
+
+      initDetailPageExtra();
+      setupScrollTopButton();
+      loadProductDetail();
+    });
+  </script>
+</body>
+</html>

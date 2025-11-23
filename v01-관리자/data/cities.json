@@ -1,0 +1,14 @@
+{
+    "juneau": {
+      "name": "주노 Juneau",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Queen_Elizabeth_%28ship%2C_2010%29_in_Juneau%2C_Alaska_2024-08-15.jpg",
+      "imgAlt": "주노",
+      "description" : "멘덴홀 빙하가 위치한 주노는 알래스카의 주도로 1944년 금을 발견하면서 사람들이 정착하기 시작했습니다. 수천마리의 연어떼와 웅장한 멘덴홀 빙하, 빙하가 녹아 조성된 푸르른 노리스 호수 등 야생의 자연 그대로의 모습과 빙하의 아름다움을 만끽할 수 있는 곳 입니다."
+    },
+    "barcelona": {
+        "name": "바르셀로나 Barcelona",
+        "img": "https://d3dqioy2sca31t.cloudfront.net/Projects/cms/production/000/020/484/original/d0531471711b367b94abfd4dbc29e6ae/spain-barcelona-sagrada-familia-080416-az.jpg",
+        "imgAlt": "바르셀로나",
+        "description" : "바르셀로나는 스페인의 동북부에 위치한 아름다운 도시입니다. 이 도시는 고딕 양식의 건축물과 세계적으로 유명한 예술 작품으로 유명합니다. 바르셀로나는 푸짐한 역사와 문화를 자랑하며, 고객에게 다양한 경험을 제공합니다. 라 세그라다 파밀리아와 과울 공원은 도시의 대표적인 명소 중 일부입니다. 또한, 바르셀로나는 맛있는 음식과 활기찬 나잇 라이프로도 유명합니다."
+    }
+}

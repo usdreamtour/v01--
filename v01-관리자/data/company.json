@@ -1,0 +1,22 @@
+{
+    "companyName": "Dream Tour LLC",
+    "ceoName": "",
+    "address": "1234 ABC St, Seattle, WA 98000, USA",
+    "phone": "+1-206-000-0000",
+    "email": "info@dreamtour.us",
+    
+    "businessHours": {
+      "weekday": "Mon–Fri 09:00–17:00",
+      "weekend": "Sat–Sun Closed"
+    },
+  
+    "privacyOfficer": "김지언 (Deana Kim)",
+  
+    "licenses": {
+      "usDot": "USDOT #1234567",
+      "iatan": "IATAN #98-765432",
+      "clia": "CLIA #ABCDEFG",
+      "washingtonState": "UBI #602-000-000"
+    }
+  }
+  

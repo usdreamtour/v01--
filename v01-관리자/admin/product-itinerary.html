@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dream Tour Admin - 일정표 등록</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- 공통 헤더 -->
+  <!-- <div id="admin-header"></div>
+  <script>
+    fetch("header.html")
+      .then(r => r.text())
+      .then(html => document.getElementById("admin-header").innerHTML = html);
+  </script> -->
+
+  <main class="admin-main">
+
+    <div class="content-header">
+      <h1 class="page-title">일정표 등록</h1>
+      
+    </div>
+
+    <div class="product-form-wrap">
+
+      <!-- 1. 일정표 기본 정보 -->
+      <section class="settings-card">
+        <h2 class="settings-title">일정표 기본 정보</h2>
+
+        <div class="form-row">
+          <label>일정표 제목</label>
+          <input type="text" class="input-text" placeholder="예: [9박 10일] 앵커리지·시애틀 알래스카 일정표" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label>기본 일정 템플릿</label>
+            <select class="select">
+              <option>직접 작성</option>
+              <option>알래스카 9박 10일 기본 템플릿</option>
+              <option>서지중해 8박 9일 기본 템플릿</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label>복사 대상 일정 (선택)</label>
+            <select class="select">
+              <option>다른 상품 일정표에서 복사하지 않음</option>
+              <option>기존 상품 A 일정표에서 복사</option>
+              <option>기존 상품 B 일정표에서 복사</option>
+            </select>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 2. 일자별 일정 입력 -->
+      <section class="settings-card">
+        <h2 class="settings-title">일자별 일정</h2>
+
+        <div id="daysContainer">
+
+          <!-- 1일차 예시 블록 (JS로 복제) -->
+          <div class="day-block">
+            <div class="day-header">
+              <span class="day-label">1일차</span>
+              <button type="button" class="day-remove-btn" style="display:none;">삭제</button>
+            </div>
+            <div class="day-body">
+
+              <div class="form-row">
+                <label>방문 도시 / 구간</label>
+                <input type="text" class="input-text" placeholder="예: 시애틀 → 앵커리지" />
+              </div>
+
+              <div class="form-row">
+                <label>일정 내용</label>
+              
+                <!-- 텍스트/도시 블록들이 들어가는 영역 -->
+                <div class="schedule-blocks">
+                  <!-- 기본 텍스트 블록 하나 -->
+                  <div class="schedule-block schedule-block-text">
+                    <textarea class="textarea schedule-text" rows="2"
+                      placeholder="예: 시애틀 공항 출발 후 앵커리지 도착, 시내 관광 후 호텔 체크인..."></textarea>
+                    <button type="button" class="block-remove-btn">삭제</button>
+                  </div>
+                </div>
+              
+                <!-- 블록 추가 버튼들 -->
+                <div class="schedule-block-actions">
+                  <button type="button" class="btn btn-outline btn-add-text">+ 텍스트 줄 추가</button>
+                  <button type="button" class="btn btn-outline btn-open-city-modal">+ 도시 추가</button>
+                </div>
+              </div>
+              
+              
+
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label>식사</label>
+                  <input type="text" class="input-text" placeholder="조: 불포함 / 중: 기내식 / 석: 호텔식" />
+                </div>
+                <div class="form-row">
+                  <label>호텔</label>
+                  <input type="text" class="input-text" placeholder="예: Anchorage Marriott 또는 동급" />
+                </div>
+              </div>
+
+            </div>
+          </div><!-- /day-block -->
+
+        </div>
+
+        <div class="form-row">
+          <button type="button" class="btn btn-outline" id="addDayBtn">+ 일자 추가</button>
+        </div>
+      </section>
+
+      <!-- 저장 버튼 -->
+      <div class="form-actions">
+        <button class="btn btn-outline">임시 저장</button>
+        <button class="btn">일정표 저장</button>
+      </div>
+
+    </div>
+    <!-- 도시 추가 모달 -->
+<div id="cityModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>도시 추가</h2>
+        <button type="button" class="modal-close" id="cityModalClose">×</button>
+      </div>
+  
+      <div class="modal-body">
+        <!-- 저장된 도시에서 불러오기 -->
+        <div class="modal-section">
+          <label>저장된 도시 불러오기</label>
+          <div class="saved-city-row">
+            <select id="modalSavedCitySelect" class="select">
+              <option value="">저장된 도시 선택</option>
+              <!-- JS로 옵션 채움 -->
+            </select>
+            <span class="saved-city-hint">저장된 도시를 선택하면 이름/설명이 자동으로 들어갑니다.</span>
+          </div>
+        </div>
+  
+        <div class="modal-divider">또는</div>
+  
+        <!-- 새 도시 직접 입력 -->
+        <div class="modal-section">
+          <label>새 도시 입력</label>
+          <input type="text" id="modalCityName" class="input-text" placeholder="도시명 예: 주노 (Juneau)" />
+          <textarea id="modalCityDesc" class="textarea" rows="3"
+            placeholder="도시 설명 예: 멘델홀 빙하 & 너겟 폭포 트래킹, 다운타운 관광 등"></textarea>
+  
+          <div class="form-row" style="margin-top:6px;">
+            <label style="font-size:0.85rem;">도시 썸네일 (선택)</label>
+            <input type="file" id="modalCityFile" />
+            <p class="form-help">이미지 선택 시, 카드 썸네일에 사용됩니다. (선택사항)</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="cityModalCancel">취소</button>
+        <button type="button" class="btn" id="cityModalAdd">도시 추가</button>
+      </div>
+    </div>
+  </div>
+  
+  </main>
+
+  <!-- JS: 일자 추가/삭제 -->
+  <script>
+    const daysContainer = document.getElementById("daysContainer");
+    const addDayBtn = document.getElementById("addDayBtn");
+  
+    // 모달 관련 요소
+    const cityModal = document.getElementById("cityModal");
+    const cityModalClose = document.getElementById("cityModalClose");
+    const cityModalCancel = document.getElementById("cityModalCancel");
+    const cityModalAdd = document.getElementById("cityModalAdd");
+    const modalSavedCitySelect = document.getElementById("modalSavedCitySelect");
+    const modalCityName = document.getElementById("modalCityName");
+    const modalCityDesc = document.getElementById("modalCityDesc");
+    const modalCityFile = document.getElementById("modalCityFile");
+  
+    // 현재 어떤 day-block 안에 도시를 추가할지 저장
+    let currentBlocksWrap = null;
+  
+    // 저장된 도시 목록 (예시)
+    const savedCities = [
+      {
+        id: "juneau",
+        name: "주노 (Juneau)",
+        desc: "멘델홀 빙하 & 너겟 폭포 트래킹, 주노 다운타운 관광 등",
+        thumb: "img/cities/juneau.jpg"
+      },
+      {
+        id: "skagway",
+        name: "스캐그웨이 (Skagway)",
+        desc: "화이트 패스 기차, 골드러시 거리 산책 등",
+        thumb: "img/cities/skagway.jpg"
+      },
+      {
+        id: "ketchikan",
+        name: "케치칸 (Ketchikan)",
+        desc: "토템 헤리티지, 럼버잭 쇼, 크릭 스트리트 등",
+        thumb: "img/cities/ketchikan.jpg"
+      }
+    ];
+  
+    function populateModalSavedCitySelect() {
+      modalSavedCitySelect.innerHTML = '<option value="">저장된 도시 선택</option>';
+      savedCities.forEach(city => {
+        const opt = document.createElement("option");
+        opt.value = city.id;
+        opt.textContent = city.name;
+        modalSavedCitySelect.appendChild(opt);
+      });
+    }
+  
+    function openCityModal(blocksWrap) {
+      currentBlocksWrap = blocksWrap;
+      // 초기화
+      modalSavedCitySelect.value = "";
+      modalCityName.value = "";
+      modalCityDesc.value = "";
+      modalCityFile.value = "";
+      cityModal.classList.remove("hidden");
+    }
+  
+    function closeCityModal() {
+      cityModal.classList.add("hidden");
+      currentBlocksWrap = null;
+    }
+  
+    cityModalClose.addEventListener("click", closeCityModal);
+    cityModalCancel.addEventListener("click", closeCityModal);
+    // 바깥 영역 클릭하면 닫기
+    cityModal.addEventListener("click", (e) => {
+      if (e.target === cityModal) closeCityModal();
+    });
+  
+    // 모달에서 도시 추가 버튼
+    cityModalAdd.addEventListener("click", () => {
+      if (!currentBlocksWrap) return;
+  
+      let cityName = "";
+      let cityDesc = "";
+      let cityThumb = "";
+  
+      // 1) 저장된 도시 선택이 있으면 그걸 우선 사용
+      const cityId = modalSavedCitySelect.value;
+      if (cityId) {
+        const city = savedCities.find(c => c.id === cityId);
+        if (city) {
+          cityName = city.name;
+          cityDesc = city.desc || "";
+          cityThumb = city.thumb || "";
+        }
+      } else {
+        // 2) 새 도시 입력값 사용
+        cityName = modalCityName.value.trim();
+        cityDesc = modalCityDesc.value.trim();
+        // 파일은 실제 업로드 처리는 서버/폼에서 다룸. 여기선 미리보기만 처리할 수 있음.
+        if (!cityName && !cityDesc) {
+          alert("저장된 도시를 선택하거나, 새 도시 정보를 입력해주세요.");
+          return;
+        }
+      }
+  
+      // 도시 카드 블록 생성
+      const block = document.createElement("div");
+      block.className = "schedule-block schedule-block-city";
+  
+      let thumbHtml = "";
+      if (cityThumb) {
+        thumbHtml = `<img src="${cityThumb}" alt="${cityName}" class="city-thumb-img" />`;
+      } else {
+        thumbHtml = `<span class="city-thumb-text">썸네일</span>`;
+      }
+  
+      block.innerHTML = `
+        <div class="city-block-inner">
+          <div class="city-thumb">
+            ${thumbHtml}
+            <input type="file" class="city-thumb-input" />
+          </div>
+          <div class="city-info">
+            <input type="text" class="input-text city-name" value="${cityName}" placeholder="도시명" />
+            <textarea class="textarea city-desc" rows="2"
+              placeholder="도시 설명을 입력하세요.">${cityDesc}</textarea>
+          </div>
+        </div>
+        <button type="button" class="block-remove-btn">삭제</button>
+      `;
+  
+      currentBlocksWrap.appendChild(block);
+      closeCityModal();
+    });
+  
+    // 일자 추가
+    addDayBtn.addEventListener("click", () => {
+      const blocks = daysContainer.querySelectorAll(".day-block");
+      const newIndex = blocks.length + 1;
+  
+      const first = blocks[0];
+      const clone = first.cloneNode(true);
+  
+      // input/textarea 초기화
+      clone.querySelectorAll("input, textarea").forEach(el => (el.value = ""));
+  
+      // 일정 내용 블록: 첫 블록만 남기고 나머지 삭제
+      const scheduleBlocks = clone.querySelector(".schedule-blocks");
+      if (scheduleBlocks) {
+        const innerBlocks = scheduleBlocks.querySelectorAll(".schedule-block");
+        innerBlocks.forEach((b, idx) => {
+          if (idx === 0) {
+            b.querySelectorAll("input, textarea").forEach(el => (el.value = ""));
+          } else {
+            b.remove();
+          }
+        });
+      }
+  
+      clone.querySelector(".day-label").textContent = newIndex + "일차";
+      clone.querySelector(".day-remove-btn").style.display = "inline-flex";
+  
+      daysContainer.appendChild(clone);
+      bindRemoveButtons();
+    });
+  
+    // 일자 삭제
+    function bindRemoveButtons() {
+      const blocks = Array.from(daysContainer.querySelectorAll(".day-block"));
+      blocks.forEach((block, idx) => {
+        const btn = block.querySelector(".day-remove-btn");
+        if (!btn) return;
+        btn.onclick = () => {
+          blocks[idx].remove();
+          renumberDays();
+        };
+      });
+    }
+  
+    function renumberDays() {
+      const blocks = daysContainer.querySelectorAll(".day-block");
+      blocks.forEach((block, idx) => {
+        block.querySelector(".day-label").textContent = idx + 1 + "일차";
+        const btn = block.querySelector(".day-remove-btn");
+        btn.style.display = blocks.length === 1 ? "none" : "inline-flex";
+      });
+    }
+  
+    // 일정 내용 영역 클릭 처리 (텍스트 줄 추가 / 도시 추가 / 블록 삭제)
+    daysContainer.addEventListener("click", function (e) {
+      const dayBlock = e.target.closest(".day-block");
+      if (!dayBlock) return;
+  
+      const blocksWrap = dayBlock.querySelector(".schedule-blocks");
+      if (!blocksWrap) return;
+  
+      // 텍스트 줄 추가
+      if (e.target.classList.contains("btn-add-text")) {
+        const block = document.createElement("div");
+        block.className = "schedule-block schedule-block-text";
+        block.innerHTML = `
+          <textarea class="textarea schedule-text" rows="2"
+            placeholder="일정 텍스트를 입력하세요."></textarea>
+          <button type="button" class="block-remove-btn">삭제</button>
+        `;
+        blocksWrap.appendChild(block);
+      }
+  
+      // 도시 추가 버튼 → 모달 오픈
+      if (e.target.classList.contains("btn-open-city-modal")) {
+        openCityModal(blocksWrap);
+      }
+  
+      // 블록 삭제
+      if (e.target.classList.contains("block-remove-btn")) {
+        const block = e.target.closest(".schedule-block");
+        if (block) block.remove();
+      }
+    });
+  
+    // 초기 실행
+    bindRemoveButtons();
+    populateModalSavedCitySelect();
+  </script>
+  
+</body>
+</html>

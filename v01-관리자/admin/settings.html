@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dream Tour Admin - 기초 설정</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- 상단 헤더 -->
+  <div id="admin-header"></div>
+
+  <!-- 메인 -->
+  <main class="admin-main">
+    <div class="admin-shell">
+
+      <!-- 왼쪽 사이드바 -->
+      <aside class="sidebar">
+        <div class="sidebar-title">일반 설정</div>
+        <div class="sidebar-line"></div>
+
+        <ul class="category-list">
+          <li class="category-item" data-tab="basic">
+            <a href="settings.html?tab=basic">기본 정보</a>
+          </li>
+          <li class="category-item" data-tab="search">
+            <a href="settings.html?tab=search">검색 설정</a>
+          </li>
+          <li class="category-item" data-tab="terms">
+            <a href="settings.html?tab=terms">약관 관리</a>
+          </li>
+        </ul>
+
+        <br/>
+        <div class="sidebar-title">분류 설정</div>
+        <div class="sidebar-line"></div>
+
+        <ul class="category-list">
+          <li class="category-item" data-tab="categories">
+            <a href="settings.html?tab=categories">카테고리 관리</a>
+          </li>
+        </ul>
+
+        <br/>
+        <div class="sidebar-title">디자인 설정</div>
+        <div class="sidebar-line"></div>
+
+        <ul class="category-list">
+          <li class="category-item" data-tab="main-banner">
+            <a href="settings.html?tab=main-banner">메인 롤링 배너 관리</a>
+          </li>
+          <li class="category-item" data-tab="small-banner">
+            <a href="settings.html?tab=small-banner">작은 롤링 배너 관리</a>
+          </li>
+          <li class="category-item" data-tab="bottom-banner">
+            <a href="settings.html?tab=bottom-banner">하단 배너 관리</a>
+          </li>
+          <li class="category-item" data-tab="footer">
+            <a href="settings.html?tab=footer">푸터 설정</a>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- 오른쪽: 탭별 설정 내용 -->
+
+      <!-- ▼ 기본 정보 탭 (tab=basic) -->
+      <section class="settings-content settings-section" data-section="basic">
+        <h1 class="page-title">기초 설정</h1>
+
+        <!-- 사이트 설정 -->
+        <section class="settings-card">
+          <h2 class="settings-title">사이트 설정</h2>
+
+          <div class="form-row">
+            <label>사이트명</label>
+            <input id="siteNameInput" type="text" class="input-text" placeholder="드림투어" />
+          </div>
+
+          <div class="form-row">
+            <label>홈페이지 타이틀</label>
+            <input id="siteTitleInput" type="text" class="input-text"
+                   placeholder="드림투어 | 미주 유일 크루즈 전문 여행사" />
+            <p class="form-help">
+              브라우저 탭에 표시되는 기본 제목입니다.
+            </p>
+          </div>
+
+          <div class="form-row">
+            <label>홈페이지 로고 경로</label>
+            <input id="siteLogoInput" type="text" class="input-text" placeholder="img/logo/logo-main.png" />
+            <p class="form-help">
+              로고 이미지 파일 경로를 입력하세요. (손님용 페이지에서 공통으로 사용)
+            </p>
+          </div>
+        </section>
+
+        <!-- 회사 정보 -->
+        <section class="settings-card">
+          <h2 class="settings-title">회사 정보</h2>
+
+          <div class="form-row">
+            <label>상호명</label>
+            <input id="companyNameInput" type="text" class="input-text" placeholder="Dream Tour LLC" />
+          </div>
+
+          <div class="form-row">
+            <label>대표 전화번호</label>
+            <input id="companyPhoneInput" type="text" class="input-text" placeholder="+1-206-000-0000" />
+          </div>
+
+          <div class="form-row">
+            <label>이메일</label>
+            <input id="companyEmailInput" type="email" class="input-text" placeholder="info@dreamtour.us" />
+          </div>
+
+          <div class="form-row">
+            <label>주소</label>
+            <input id="companyAddressInput" type="text" class="input-text"
+                   placeholder="1234 ABC St, Seattle, WA 98000, USA" />
+          </div>
+
+          <div class="form-row">
+            <label>영업시간</label>
+            <textarea id="businessHoursInput" class="textarea" rows="2"
+                      placeholder="Mon–Fri 09:00–17:00 (PST)"></textarea>
+          </div>
+
+          <div class="form-row">
+            <label>개인정보관리책임자</label>
+            <input id="privacyOfficerInput" type="text" class="input-text" placeholder="김지언" />
+          </div>
+        </section>
+
+        <!-- 저장 버튼 -->
+        <div class="form-actions">
+          <button class="btn btn-outline">되돌리기</button>
+          <button class="btn">설정 저장</button>
+        </div>
+      </section>
+
+<!-- ▼ 검색 설정 탭 (tab=search) -->
+<section class="settings-content settings-section" data-section="search" style="display:none;">
+  <h1 class="page-title">검색 설정</h1>
+
+  <section class="settings-card">
+    <div class="card-header-between">
+      <h2 class="settings-title">HOT 키워드 설정</h2>
+      <button class="btn" id="btnAddHotKeyword">+ 새 키워드</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="table" id="hotKeywordTable">
+        <thead>
+          <tr>
+            <th style="width:60px;">순서</th>
+            <th>키워드</th>
+            <th>URL</th>
+            <th style="width:80px;">사용</th>
+            <th style="width:180px;">관리</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- JS로 렌더링 -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="form-actions">
+    <button class="btn btn-outline" id="btnResetHotKeywords">되돌리기</button>
+    <button class="btn" id="btnSaveHotKeywords">검색 설정 저장</button>
+  </div>
+
+  <!-- 모달 -->
+  <div class="modal-backdrop" id="hotKeywordModal" style="display:none;">
+    <div class="modal">
+      <h3 id="hotKeywordModalTitle">HOT 키워드 추가</h3>
+
+      <div class="form-row">
+        <label>키워드</label>
+        <input type="text" id="modalKeywordInput" class="input-text" />
+      </div>
+
+      <div class="form-row">
+        <label>URL</label>
+        <input type="text" id="modalUrlInput" class="input-text" placeholder="/product.html?slug=..." />
+      </div>
+
+      <div class="form-row">
+        <label>
+          <input type="checkbox" id="modalActiveInput" /> 사용 여부
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-outline" id="modalCancelBtn">취소</button>
+        <button class="btn" id="modalSaveBtn">저장</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- ▼ 약관 관리 탭 (tab=terms) -->
+      <section class="settings-content settings-section" data-section="terms" style="display:none;">
+        <h1 class="page-title">약관 관리</h1>
+
+        <section class="settings-card">
+          <h2 class="settings-title">약관 관리</h2>
+          <p class="form-help">
+            이용 약관, 취소 규정, 개인정보 처리방침 등은 별도의 HTML 페이지(terms.html, cancel.html 등)에서 관리 중입니다.
+            추후 이 영역에서 편집 기능을 연동할 수 있습니다.
+          </p>
+        </section>
+      </section>
+
+      <!-- ▼ 카테고리 관리 탭 (tab=categories) -->
+      <section class="settings-content settings-section" data-section="categories" style="display:none;">
+        <h1 class="page-title">카테고리 관리</h1>
+
+        <section class="settings-card">
+          <h2 class="settings-title">카테고리 관리</h2>
+          <p class="form-help">
+            1차/2차 카테고리 구조 및 노출 순서를 관리하는 영역입니다.  
+            추후 별도의 category 관리 UI를 이곳에 추가할 수 있습니다.
+          </p>
+        </section>
+      </section>
+
+      <!-- ▼ 메인 롤링 배너 관리 탭 (tab=main-banner) -->
+      <section class="settings-content settings-section" data-section="main-banner" style="display:none;">
+        <h1 class="page-title">메인 롤링 배너 관리</h1>
+
+        <section class="settings-card">
+          <h2 class="settings-title">메인 롤링 배너 관리</h2>
+          <p class="form-help">
+            메인 페이지 상단의 큰 롤링 배너 이미지/링크를 관리하는 영역입니다.
+            나중에 JSON + 업로드 기능을 연동할 수 있습니다.
+          </p>
+        </section>
+      </section>
+
+      <!-- ▼ 작은 롤링 배너 관리 탭 (tab=small-banner) -->
+      <section class="settings-content settings-section" data-section="small-banner" style="display:none;">
+        <h1 class="page-title">작은 롤링 배너 관리</h1>
+
+        <section class="settings-card">
+          <h2 class="settings-title">작은 롤링 배너 관리</h2>
+          <p class="form-help">
+            메인 페이지 중간/우측 등에 들어가는 작은 롤링 배너 영역입니다.
+          </p>
+        </section>
+      </section>
+
+      <!-- ▼ 하단 배너 관리 탭 (tab=bottom-banner) -->
+      <section class="settings-content settings-section" data-section="bottom-banner" style="display:none;">
+        <h1 class="page-title">하단 배너 관리</h1>
+
+        <section class="settings-card">
+          <h2 class="settings-title">하단 배너 관리</h2>
+          <p class="form-help">
+            메인/서브 페이지 하단에 들어가는 배너(이벤트, 프로모션 등)를 관리하는 영역입니다.
+          </p>
+        </section>
+      </section>
+
+      <!-- ▼ 푸터 설정 탭 (tab=footer) -->
+      <section class="settings-content settings-section" data-section="footer" style="display:none;">
+        <h1 class="page-title">푸터 설정</h1>
+
+        <section class="settings-card">
+          <h2 class="settings-title">푸터 표시 내용</h2>
+          <p class="form-help">
+            푸터에 노출할 카피라이트, 사업자 정보, 링크 등을 향후 이 영역에서 설정할 수 있습니다.
+          </p>
+        </section>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 1) 헤더 로딩
+      fetch("header.html")
+        .then(res => res.text())
+        .then(html => {
+          document.getElementById("admin-header").innerHTML = html;
+
+          // 상단 admin 탑 메뉴 active 처리
+          const path = window.location.pathname.split("/").pop();
+          document.querySelectorAll(".admin-top-nav a").forEach(a => {
+            if (a.getAttribute("href") === path) a.classList.add("active");
+            else a.classList.remove("active");
+          });
+        });
+
+      // 2) 탭 처리
+      initSettingsTabs();
+
+      // 3) 기본 설정 JSON 로딩 (basic 탭용)
+      loadConfigData();
+    });
+
+    function initSettingsTabs() {
+      const params = new URLSearchParams(window.location.search);
+      const currentTab = params.get("tab") || "basic";
+
+      // 왼쪽 사이드바 active 처리
+      document.querySelectorAll(".category-item").forEach(li => {
+        const tab = li.dataset.tab;
+        if (tab === currentTab) li.classList.add("active");
+        else li.classList.remove("active");
+      });
+
+      // 오른쪽 섹션 표시/숨김
+      document.querySelectorAll(".settings-section").forEach(sec => {
+        const section = sec.getAttribute("data-section");
+        if (section === currentTab) {
+          sec.style.display = "block";
+        } else {
+          sec.style.display = "none";
+        }
+      });
+    }
+
+    async function loadConfigData() {
+      try {
+        const [siteRes, companyRes] = await Promise.all([
+          fetch("../data/site-config.json"),
+          fetch("../data/company.json")
+        ]);
+
+        const siteConfig = await siteRes.json();
+        const company = await companyRes.json();
+
+        // --- site-config 값 채우기 ---
+        const siteNameInput   = document.getElementById("siteNameInput");
+        const siteTitleInput  = document.getElementById("siteTitleInput");
+        const siteLogoInput   = document.getElementById("siteLogoInput");
+
+        if (siteNameInput)  siteNameInput.value  = siteConfig.siteName  || "";
+        if (siteTitleInput) siteTitleInput.value = siteConfig.siteTitle || "";
+        if (siteLogoInput) {
+          if (siteConfig.logo && siteConfig.logo.header) {
+            siteLogoInput.value = siteConfig.logo.header;
+          } else if (typeof siteConfig.logo === "string") {
+            siteLogoInput.value = siteConfig.logo;
+          }
+        }
+
+        // --- company 값 채우기 ---
+        const companyNameInput    = document.getElementById("companyNameInput");
+        const companyPhoneInput   = document.getElementById("companyPhoneInput");
+        const companyEmailInput   = document.getElementById("companyEmailInput");
+        const companyAddressInput = document.getElementById("companyAddressInput");
+        const businessHoursInput  = document.getElementById("businessHoursInput");
+        const privacyOfficerInput = document.getElementById("privacyOfficerInput");
+
+        if (companyNameInput)    companyNameInput.value    = company.companyName   || "";
+        if (companyPhoneInput)   companyPhoneInput.value   = company.phone         || "";
+        if (companyEmailInput)   companyEmailInput.value   = company.email         || "";
+        if (companyAddressInput) companyAddressInput.value = company.address       || "";
+        if (businessHoursInput)  businessHoursInput.value  = company.businessHours || "";
+        if (privacyOfficerInput) privacyOfficerInput.value = company.privacyOfficer || "";
+
+      } catch (err) {
+        console.error("설정 JSON 로딩 오류:", err);
+        alert("설정 파일(site-config.json / company.json)을 불러오지 못했습니다. 경로를 확인해 주세요.");
+      }
+    }
+  </script>
+
+</body>
+</html>

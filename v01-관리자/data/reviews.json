@@ -1,0 +1,30 @@
+[
+    {
+      "id": 1,
+      "title": "부모님과 함께한 첫 알래스카 크루즈, 평생 기억에 남는 여행",
+      "author": "김○○ 님",
+      "tourName": "알래스카 크루즈 7박 8일",
+      "rating": 5,
+      "thumbnailUrl": "https://images.pexels.com/photos/417074/pexels-photo-417074.jpeg",
+      "snippet": "날씨가 변덕스러웠지만 인솔자님 덕분에 전혀 불편함 없이 일정 잘 다녀왔어요..."
+    },
+    {
+      "id": 2,
+      "title": "겨울 밴프 & 록키 투어, 사진보다 더 예쁜 설경이었어요",
+      "author": "Park ○○ 님",
+      "tourName": "캐나다 록키 4박 5일",
+      "rating": 4,
+      "thumbnailUrl": "https://images.pexels.com/photos/358319/pexels-photo-358319.jpeg",
+      "snippet": "눈 덮인 레이크루이스와 밴프 마을이 정말 그림 같았어요..."
+    },
+    {
+      "id": 3,
+      "title": "서유럽 크루즈 + 로마 1박, 효율적인 일정 덕분에 완전 알찼어요",
+      "author": "Lee ○○ 님",
+      "tourName": "서유럽 크루즈 10일",
+      "rating": 5,
+      "thumbnailUrl": "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg",
+      "snippet": "크루즈로 여러 도시를 이동하니까 짐 스트레스가 없어서 너무 좋았어요..."
+    }
+  ]
+  
